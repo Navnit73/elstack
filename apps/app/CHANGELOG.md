@@ -1,5 +1,10 @@
 # Changelog
 
+## Hard paywall (2026-12-20)
+
+- **No free tier.** `getTenant()` redirects any account without an active paid plan to `/subscribe`, so every page, server action and API route is locked until Pro or Team is bought (both keep their 3-day trial). Only `/subscribe` and its checkout actions use `getTenantUnpaid()`. Existing free accounts are locked too, with data kept. The marketing site no longer advertises a free plan.
+- Clarity project id changed to `zvw8qotrjw` on both sites.
+
 ## Audit pass: timezone boundaries, draft invoices and target-margin edges (2026-12-20)
 
 ### Fixed

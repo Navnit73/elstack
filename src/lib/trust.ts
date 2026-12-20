@@ -9,7 +9,7 @@ export const TRUST_PAGES = [
   { slug: "terms", nav: "Terms of Service", description: "The terms for using the ElStacks website and app." },
 ] as const;
 
-export const LEGAL_UPDATED = "December 11, 2026";
+export const LEGAL_UPDATED = "December 20, 2026";
 
 export const CONTACT_TOPICS = [
   ["question", "A question about ElStacks"],

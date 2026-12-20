@@ -46,7 +46,7 @@ export const F = {
   templates: { t: "Templates for repeat work", d: "Save scopes and terms for service changes, EV chargers, rewires and tenant improvements." },
   history: { t: "Version history", d: "Every send is saved. Restore an earlier scope when a customer changes their mind." },
   reports: { t: "Win rate and team reports", d: "See open pipeline, accepted value and results by estimator on the Team plan." },
-  free: { t: "A free plan that works", d: "Ten quotes a month, branded PDFs, e-signature and the takeoff included. No credit card." },
+  trial: { t: "3-day free trial", d: "Try Pro or Team free for three days, with branded PDFs, e-signature and the takeoff included. Cancel any time." },
   phases: { t: "Piece-by-piece phases", d: "Group lines into job phases and give each phase its own selling price and direct cost." },
   options: { t: "Good, better and best options", d: "Offer alternate wiring, fixture or service levels on one quote. Included on Pro." },
   terms: { t: "Deposit, terms and warranty", d: "Set a deposit amount or percent and print your inclusions, exclusions and warranty on the customer copy." },

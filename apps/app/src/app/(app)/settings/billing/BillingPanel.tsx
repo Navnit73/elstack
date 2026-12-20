@@ -9,7 +9,6 @@ import { portalAction, upgradeAction } from "./actions";
 type PlanKey = "free" | "pro" | "team";
 // Must match the Dodo Payments products and the marketing pricing page.
 const PLANS: { key: PlanKey; name: string; price: string; note: string; features: string[] }[] = [
-  { key: "free", name: "Free", price: "$0", note: "forever", features: ["10 quotes a month", "Electrical takeoff", "Bid summary & documents", "E-signature", "1 user"] },
   { key: "pro", name: "Pro", price: "$50", note: "per month, 3-day free trial", features: ["Unlimited quotes", "Invoices & receivables", "Automatic follow-ups", "Good / better / best options", "1 user"] },
   { key: "team", name: "Team", price: "$79", note: "per month, 3-day free trial", features: ["Everything in Pro", "Up to 5 users with roles", "Reports", "Integrations: QuickBooks CSV, calendar, webhooks"] },
 ];
@@ -29,7 +28,7 @@ export function BillingPanel({ current, canManage, hasAccount }: { current: Plan
 
   return (
     <>
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-2">
         {PLANS.map((p) => (
           <section key={p.key} className={cn("flex flex-col rounded-xl border bg-card p-5", p.key === current && "border-primary")}>
             <h2 className="font-medium">{p.name}</h2>
@@ -40,11 +39,9 @@ export function BillingPanel({ current, canManage, hasAccount }: { current: Plan
             <div className="mt-5">
               {p.key === current ? (
                 <p className="flex h-11 items-center text-sm font-medium text-primary">Current plan</p>
-              ) : !canManage ? null : p.key === "free" ? (
-                <p className="flex min-h-11 items-center text-sm text-muted-foreground">To move to Free, cancel in Manage billing.</p>
-              ) : (
+              ) : !canManage ? null : (
                 <Button className="w-full" pending={busy && act === p.key} disabled={busy} onClick={() => open(p.key, () => upgradeAction(p.key))}>
-                  {current === "free" ? `Upgrade to ${p.name}` : `Switch to ${p.name}`}
+                  {current === "free" ? `Subscribe to ${p.name}` : `Switch to ${p.name}`}
                 </Button>
               )}
             </div>

@@ -18,7 +18,7 @@ const FAQS = [
   { q: "Can I see my labor profit?", a: "Yes. The bid summary shows material, labor, overhead, lost time, profit and target margin. Adjust labor or material sell prices by phase before you send." },
   { q: "Can I invoice and track payments?", a: "Yes, on Pro. An accepted quote becomes an invoice, you record payments, and Receivables shows aging by customer with printable statements." },
   { q: "Is it only for electrical work?", a: "Yes. ElStacks is electrical quotation software. The library, takeoff catalog, assemblies and templates are all electrical." },
-  { q: "Is there a free plan?", a: "Yes. Free includes 10 quotes a month for one person, branded PDFs, e-signature and the electrical takeoff. No credit card needed." },
+  { q: "Is there a free plan?", a: "There is no free tier. Pro and Team each start with a 3-day free trial, so you can try the takeoff, quotes and e-signature on a real job first." },
   { q: "Do I need to install anything?", a: "No. ElStacks is electrician quote software that runs in a browser on a phone, tablet or computer, so you can quote from the job site. It is not an offline app." },
 ];
 

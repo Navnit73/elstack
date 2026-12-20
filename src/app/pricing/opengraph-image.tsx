@@ -5,5 +5,5 @@ export const size = ogSize;
 export const contentType = "image/png";
 
 export default function Image() {
-  return ogImage("Pricing", "Simple pricing for electrical quoting software, start free");
+  return ogImage("Pricing", "Simple pricing for electrical quoting software, 3-day free trial");
 }

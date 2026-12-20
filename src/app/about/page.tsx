@@ -52,7 +52,7 @@ export default function About() {
         <p>Each business&rsquo;s data is kept separate from every other business, and your customers only ever see the quote link you send them. You can export your price book, customers and quotes. Read the <Link href="/privacy-policy">privacy policy</Link> for exactly what we collect and who we share it with.</p>
 
         <h2>Get in touch</h2>
-        <p>We read every message, and product feedback shapes what we build next. Use the <Link href="/contact">contact form</Link> or check the <Link href="/faq">FAQ</Link> first. To try it, <a href={SITE.signupUrl}>create a free account</a>.</p>
+        <p>We read every message, and product feedback shapes what we build next. Use the <Link href="/contact">contact form</Link> or check the <Link href="/faq">FAQ</Link> first. To try it, <a href={SITE.signupUrl}>start a 3-day free trial</a>.</p>
       </Prose>
     </>
   );

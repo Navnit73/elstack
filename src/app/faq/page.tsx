@@ -21,7 +21,7 @@ const GROUPS: { title: string; items: { q: string; a: string }[] }[] = [
     items: [
       { q: "What is ElStacks?", a: "Electrical quoting and estimating software. You build a quote from your own price book or a device takeoff, send it to your customer, and they accept and sign online. An accepted quote can become an invoice on Pro." },
       { q: "Do I need to install anything?", a: "No. ElStacks runs in your web browser and is laid out for phones first. It needs an internet connection to save and send; it is not an offline app." },
-      { q: "How do I sign up, and does it cost anything?", a: "Sign up with an email and password or with Google. You can start free with 10 quotes a month and no credit card. Plans are on the pricing page." },
+      { q: "How do I sign up, and does it cost anything?", a: "Sign up with an email and password or with Google. Pro and Team start with a 3-day free trial, then bill monthly; you can cancel any time. Plans are on the pricing page." },
       { q: "Is it only for electrical work?", a: "Yes. The starter price book, takeoff catalog, assemblies and quote template are electrical. The takeoff includes NM, MC, EMT and PVC wiring methods, devices, raceway, breakers and electrical labor." },
     ],
   },

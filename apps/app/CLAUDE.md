@@ -44,7 +44,7 @@ pnpm bench seed && pnpm bench run   # 32k quotes; prints p50/p95 and each query'
    - Public access is only by `publicToken` (nanoid 24) through `quotesRepo.byToken()`.
    - New tenant data needs an `organizationId: orgRef` field and an isolation test in `tests/tenant.test.ts`.
 4. **Mutations are Server Actions** wrapped in `run()`. Call `requireRole()` before writing (viewer < estimator < admin < owner). Validate input with the shared Zod schema. Client-side reads go through Route Handlers plus TanStack Query.
-5. **Plan limits** are enforced on the server only, through `can()` and `limits()` in `src/lib/limits.ts`. The free plan allows 5 quotes a month, enforced in `createQuote()`.
+5. **Plan limits** are enforced on the server only, through `can()` and `limits()` in `src/lib/limits.ts`. **There is a hard paywall:** `getTenant()` redirects accounts without an active paid plan to `/subscribe`; only `getTenantUnpaid()` skips that check (the pay page and checkout actions). The `free` plan limits only describe the locked state.
 6. **Quote rules** (see `server/services/quotes.ts`):
    - Editing the scope, price or customer-facing text/settings of a signed quote clears the signature and sets the status back to `sent`. `contentKey()` covers customer, job site, lines, total, tax, discount, deposit, intro, terms, exclusions and warranty; notes and the title do not.
    - Every send pushes a version snapshot.

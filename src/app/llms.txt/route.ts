@@ -17,7 +17,7 @@ export function GET() {
     "> Electrical quoting and estimating software. Count devices, let wire and materials follow, send an electrical quote, get it signed online, invoice it and track receivables.",
     "",
     `- [Home](${SITE.url}): Electrical quoting software for electricians`,
-    `- [Pricing](${SITE.url}/pricing): Free, Pro and Team plans`,
+    `- [Pricing](${SITE.url}/pricing): Pro and Team plans, each with a 3-day free trial`,
     "",
     ...sections.flatMap((s) => [s, ""]),
     "## Company",

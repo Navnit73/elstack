@@ -3,17 +3,16 @@ import { SITE } from "@/lib/site";
 import { Faqs, JsonLd, faqSchema, breadcrumbSchema } from "@/components/Sections";
 
 export const metadata: Metadata = {
-  title: "Pricing: Electrical Quoting Software From Free",
-  description: "Simple pricing for electrical quoting software. Start free with the electrical takeoff, upgrade for unlimited quotes, invoices and receivables.",
+  title: "Pricing: Electrical Quoting Software",
+  description: "Simple pricing for electrical quoting software. Pro and Team start with a 3-day free trial: unlimited quotes, invoices and receivables.",
   alternates: { canonical: "/pricing" },
-  openGraph: { url: "/pricing", title: "Pricing: Electrical Quoting Software From Free | ElStacks" },
+  openGraph: { url: "/pricing", title: "Pricing: Electrical Quoting Software | ElStacks" },
 };
 
 // Must match the Dodo Payments products (Pro pdt_0Ntq2bQ6O2eUXU0Ap3qWe, Team pdt_0Ntq3DCS49ajcLzG9DQTE) and apps/app BillingPanel.
 const PLANS = [
-  { name: "Free", price: "$0", note: "forever", features: ["10 quotes / month", "Electrical takeoff", "Branded PDFs", "E-signature", "Bid summary & documents"], cta: "Start free" },
-  { name: "Pro", price: "$50", note: "per month", features: ["Unlimited quotes", "Automatic follow-ups", "Good / better / best options", "Quote to invoice", "Invoices & receivables"], cta: "Start Pro", featured: true },
-  { name: "Team", price: "$79", note: "per month, 5 users", features: ["Everything in Pro", "Up to 5 users with roles", "Reports", "QuickBooks CSV, calendar and webhooks"], cta: "Start Team" },
+  { name: "Pro", price: "$50", note: "per month, 3-day free trial", features: ["Unlimited quotes", "Electrical takeoff", "Branded PDFs", "E-signature", "Automatic follow-ups", "Good / better / best options", "Quote to invoice", "Invoices & receivables"], cta: "Start free trial", featured: true },
+  { name: "Team", price: "$79", note: "per month, 5 users, 3-day free trial", features: ["Everything in Pro", "Up to 5 users with roles", "Reports", "QuickBooks CSV, calendar and webhooks"], cta: "Start free trial" },
 ];
 
 const INCLUDED = [
@@ -27,10 +26,10 @@ const INCLUDED = [
 
 const FAQS = [
   { q: "Can I cancel anytime?", a: "Yes. Plans are month-to-month and you can cancel from your account." },
-  { q: "Do I need a credit card for the free plan?", a: "No. Sign up with an email and start quoting. The free plan includes 10 quotes a month for one person." },
-  { q: "Can I switch plans later?", a: "Yes. Switching between Pro and Team takes effect right away, and the price difference is prorated. To move to Free, cancel and keep your paid plan until the end of the month you paid for." },
-  { q: "What happens when I hit the free quote limit?", a: "Your existing quotes stay live and clients can still sign them. You can send new quotes again next month or upgrade to Pro for unlimited quotes." },
-  { q: "Is the takeoff and bid summary extra?", a: "No. The electrical takeoff, bid summary, estimate documents and reusable assemblies are available on every plan, including Free." },
+  { q: "Is there a free plan?", a: "No free tier. Pro and Team each start with a 3-day free trial, then bill monthly, and you can cancel before it ends." },
+  { q: "Can I switch plans later?", a: "Yes. Switching between Pro and Team takes effect right away, and the price difference is prorated. If you cancel, your paid plan stays active until the end of the period you paid for." },
+  { q: "What happens if I cancel?", a: "Your plan stays active until the end of the period you paid for. Your quotes and data stay in your account, and clients can still open and sign quotes you already sent." },
+  { q: "Is the takeoff and bid summary extra?", a: "No. The electrical takeoff, bid summary, estimate documents and reusable assemblies are available on every plan." },
   { q: "Are there setup or per-quote fees?", a: "No. There are no setup fees and no per-quote charges." },
 ];
 
@@ -39,9 +38,9 @@ export default function Pricing() {
     <>
       <section className="bg-ink px-5 py-14 text-center text-white sm:py-20">
         <h1 className="font-display text-4xl font-medium tracking-[-0.03em] sm:text-5xl">Simple pricing for electrical quoting</h1>
-        <p className="mx-auto mt-4 max-w-xl text-lg text-white/75">No contracts, no setup fees. Start free with the takeoff and bid summary. Upgrade when the volume, invoices or team need it.</p>
+        <p className="mx-auto mt-4 max-w-xl text-lg text-white/75">No contracts, no setup fees. Every plan starts with a 3-day free trial of the takeoff and bid summary. Pick Team when you bring a crew.</p>
       </section>
-      <section className="mx-auto grid max-w-6xl gap-5 px-5 py-12 sm:py-16 md:grid-cols-3">
+      <section className="mx-auto grid max-w-6xl gap-5 px-5 py-12 sm:py-16 md:grid-cols-2">
         {PLANS.map((p) => (
           <div key={p.name} className={`flex flex-col rounded-2xl border p-7 ${p.featured ? "border-amber bg-ink text-white ring-4 ring-amber/40" : "border-line"}`}>
             <h2 className="text-xl font-medium">{p.name}</h2>
@@ -58,8 +57,8 @@ export default function Pricing() {
           <div>
             <h2 className="font-display text-[28px] leading-tight font-medium tracking-[-0.02em] sm:text-4xl">Every plan works the electrical job</h2>
             <p className="mt-4 leading-7 text-muted">
-              The free plan is a working electrical quoting tool, not a trial. Upgrade when you send more quotes than the free
-              allowance, want follow-ups, options and invoices, or bring your crew and office staff onto one account.
+              Pro and Team both include the full electrical quoting tool. Choose Team when you want reports and integrations,
+              or bring your crew and office staff onto one account.
             </p>
           </div>
           <dl className="grid gap-x-10 sm:grid-cols-2">

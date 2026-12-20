@@ -7,6 +7,7 @@ import { connectDb } from "@/lib/db";
 import { Membership } from "@/models/Membership";
 import { Organization, type OrganizationDoc } from "@/models/Organization";
 import type { Role } from "@/lib/constants";
+import { effectivePlan } from "@/lib/limits";
 
 export type TenantCtx = { orgId: string; userId?: string };
 export type Tenant = TenantCtx & { userId: string; role: Role; org: OrganizationDoc & { _id: unknown } };
@@ -37,7 +38,8 @@ const myMemberships = cache(async () => {
   return { userId, memberships, orgs: new Map(orgs.map((o) => [String(o._id), o])) };
 });
 
-export const getTenant = cache(async (): Promise<Tenant> => {
+/** Tenant without the paywall check: only the /subscribe page and its checkout actions use it. */
+export const getTenantUnpaid = cache(async (): Promise<Tenant> => {
   const { userId, memberships: all, orgs } = await myMemberships();
   const wanted = (await cookies()).get(ORG_COOKIE)?.value;
   const m = all.find((x) => wanted && String(x.organizationId) === wanted) ?? all[0];
@@ -45,6 +47,13 @@ export const getTenant = cache(async (): Promise<Tenant> => {
   const org = orgs.get(String(m.organizationId));
   if (!org) redirect("/onboarding");
   return { userId, orgId: String(m.organizationId), role: m.role as Role, org: org as Tenant["org"] };
+});
+
+/** Hard paywall: no active paid plan means no access. Every page, action and API route goes through here. */
+export const getTenant = cache(async (): Promise<Tenant> => {
+  const t = await getTenantUnpaid();
+  if (effectivePlan(t.org.subscription) === "free") redirect("/subscribe");
+  return t;
 });
 
 export function requireRole(t: Pick<Tenant, "role">, min: Role) {

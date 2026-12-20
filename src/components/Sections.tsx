@@ -18,7 +18,7 @@ export function Hero({ eyebrow, h1, sub, job }: { eyebrow: string; h1: string; s
             <Link href="/pricing" className="btn-ghost-dark flex-1 sm:flex-none">See pricing</Link>
           </div>
           <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-1 text-sm text-white/70">
-            {["Free plan", "No credit card", "Signs on any phone"].map((t) => <li key={t} className="flex items-center gap-1.5"><span aria-hidden className="text-amber">✓</span>{t}</li>)}
+            {["3-day free trial", "Cancel any time", "Signs on any phone"].map((t) => <li key={t} className="flex items-center gap-1.5"><span aria-hidden className="text-amber">✓</span>{t}</li>)}
           </ul>
         </div>
         <QuoteMockup job={job} />
@@ -187,7 +187,7 @@ export function CtaBand({ title }: { title: string }) {
       <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 rounded-2xl bg-ink px-6 py-10 text-white sm:px-8 sm:py-12 md:flex-row md:items-center md:px-12">
         <div>
           <h2 className="font-display text-[28px] leading-tight font-medium tracking-[-0.02em] sm:text-4xl">{title}</h2>
-          <p className="mt-3 text-white/75">Free plan, no credit card. Send your next electrical quote today</p>
+          <p className="mt-3 text-white/75">3-day free trial, cancel any time. Send your next electrical quote today</p>
         </div>
         <a href={SITE.signupUrl} className="btn-primary w-full sm:w-auto">Get started</a>
       </div>
