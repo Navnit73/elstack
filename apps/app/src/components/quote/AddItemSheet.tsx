@@ -1,4 +1,5 @@
 "use client";
+import { getJson } from "@/lib/http";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Boxes, Calculator, PenLine, Search } from "lucide-react";
@@ -23,7 +24,7 @@ export function AddItemSheet({ open, onOpenChange, onAdd, onTakeoff, m, defaultM
   const dq = useDebounced(q);
   const { data, isLoading } = useQuery({
     queryKey: ["price-book-search", dq],
-    queryFn: async () => (await (await fetch(`/api/price-book?q=${encodeURIComponent(dq)}`)).json()) as { items: PBItem[]; assemblies: Asm[] },
+    queryFn: () => getJson<{ items: PBItem[]; assemblies: Asm[] }>(`/api/price-book?q=${encodeURIComponent(dq)}`),
     enabled: open,
   });
 

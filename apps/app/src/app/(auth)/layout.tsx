@@ -27,7 +27,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
             ))}
           </ul>
         </div>
-        <p className="text-sm text-white/60">Free plan: 10 quotes a month, no card needed.</p>
+        <p className="text-sm text-white/60">Pro and Team plans start with a 3-day free trial.</p>
       </section>
 
       <section className="flex flex-col px-5 py-8 sm:px-8 lg:justify-center lg:py-12">

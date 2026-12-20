@@ -1,4 +1,5 @@
 "use client";
+import { getJson } from "@/lib/http";
 import { Fragment } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -45,7 +46,7 @@ const iconBtn = "flex size-11 items-center justify-center rounded-lg text-muted-
 function Notifications() {
   const router = useRouter();
   const qc = useQueryClient();
-  const { data } = useQuery<Feed>({ queryKey: ["notifications"], queryFn: () => fetch("/api/notifications").then((r) => r.json()), refetchInterval: 60_000 });
+  const { data } = useQuery<Feed>({ queryKey: ["notifications"], queryFn: () => getJson<Feed>("/api/notifications"), refetchInterval: 60_000 });
   const items = data?.items ?? [];
   const unread = data?.unread ?? 0;
   // Read state lives on the server per user. The dots stay visible while the menu is open; the badge clears at once.

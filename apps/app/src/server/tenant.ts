@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
 import { auth } from "@/auth";
 import { connectDb } from "@/lib/db";
+import { User } from "@/models/User";
 import { Membership } from "@/models/Membership";
 import { Organization, type OrganizationDoc } from "@/models/Organization";
 import type { Role } from "@/lib/constants";
@@ -22,6 +23,9 @@ export class ForbiddenError extends Error {
 export const getUserId = cache(async (): Promise<string> => {
   const session = await auth();
   if (!session?.user?.id) redirect("/login");
+  // A still-valid token must not outlive its account.
+  await connectDb();
+  if (!(await User.exists({ _id: session.user.id }))) redirect("/session-ended");
   return session.user.id;
 });
 

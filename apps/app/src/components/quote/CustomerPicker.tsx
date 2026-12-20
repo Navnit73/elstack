@@ -1,4 +1,5 @@
 "use client";
+import { getJson } from "@/lib/http";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Plus, Search, User } from "lucide-react";
@@ -17,7 +18,7 @@ export function CustomerPicker({ customer, onPick }: { customer: BCustomer; onPi
   const dq = useDebounced(q);
   const { data } = useQuery({
     queryKey: ["customers", dq],
-    queryFn: async () => (await (await fetch(`/api/customers?q=${encodeURIComponent(dq)}`)).json()) as NonNullable<BCustomer>[],
+    queryFn: () => getJson<NonNullable<BCustomer>[]>(`/api/customers?q=${encodeURIComponent(dq)}`),
     enabled: open && !creating,
   });
   const pick = (c: NonNullable<BCustomer>) => { onPick(c); setOpen(false); setCreating(false); setQ(""); };

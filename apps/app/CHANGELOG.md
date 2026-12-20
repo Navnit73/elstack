@@ -1,5 +1,14 @@
 # Changelog
 
+## Auth audit (2026-12-20)
+
+- **Session lasts 24 hours** (was 30 days), fixed from sign-in. The cookie is persistent, so closing the browser or tab keeps the user signed in until then; an expired or forged token goes to `/login` with `callbackUrl`.
+- **Signed-out API calls get `401 {"error":"Unauthorized"}`** instead of a redirect to an HTML page. Client queries use `getJson()` (`src/lib/http.ts`) and an open tab runs `SessionGuard`, which sends the user to login once the session ends.
+- Signed-in users are bounced off `/login` and `/signup`. A valid token for a deleted account is rejected via `/session-ended`, which clears the cookie (no redirect loop).
+- One `safeNext()` (`src/lib/auth/redirect.ts`) guards every post-login redirect, including backslash tricks. Sign-out is one shared action that also clears the selected-business cookie.
+- Rate limits use the visitor's real IP (`cf-connecting-ip`) behind Cloudflare, not Cloudflare's edge IP. A sign-up race on one email returns a message instead of a 500.
+- Fixed `/subscribe` being a 404 (the page was missing from the paywall commit).
+
 ## Hard paywall (2026-12-20)
 
 - **No free tier.** `getTenant()` redirects any account without an active paid plan to `/subscribe`, so every page, server action and API route is locked until Pro or Team is bought (both keep their 3-day trial). Only `/subscribe` and its checkout actions use `getTenantUnpaid()`. Existing free accounts are locked too, with data kept. The marketing site no longer advertises a free plan.
