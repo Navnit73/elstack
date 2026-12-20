@@ -6,7 +6,7 @@ is an HTTP endpoint; anything marked "Server Action" is a typed RPC called from 
 
 Conventions:
 
-- Server actions return `ActionResult`: `{ ok: true, data }` or `{ ok: false, error, code?, fieldErrors? }`.
+- Server actionss return `ActionResult`: `{ ok: true, data }` or `{ ok: false, error, code?, fieldErrors? }`.
 - Success is the only case with `data`. Errors that are safe to show carry one of the names in
   `EXPECTED` in `src/server/action.ts` (`NotFoundError`, `ForbiddenError`, `PlanLimitError`,
   `RateLimitError`, `QuoteClosedError`, `ConflictError`, `UserError`, `InvoiceError`, `TeamError`,
