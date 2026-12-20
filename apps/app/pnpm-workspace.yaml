@@ -1,0 +1,4 @@
+allowBuilds:
+  esbuild: true
+  # binaries are downloaded on first use; a cached mongod is reused
+  mongodb-memory-server: false

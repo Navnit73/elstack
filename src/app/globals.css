@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+/* Flat theme: navy ink and surfaces, electric-yellow action color, white page */
+@theme {
+  --color-ink: #10243d;
+  --color-muted: #4a5b70;
+  --color-line: #dce3ec;
+  --color-paper: #f3f6fa;
+  --color-brand: #10243d;
+  --color-brand-dark: #10243d;
+  --color-brand-soft: #e8eef6;
+  --color-amber: #ffb900;
+  --color-amber-soft: #fff3cc;
+  --color-ok: #13a36b;
+  --color-ok-soft: #e3f6ee;
+  --font-sans: var(--font-body);
+  --font-display: var(--font-body);
+  --font-mono: var(--font-mono-face);
+}
+
+body {
+  overflow-x: clip;
+  background: #fff;
+  color: var(--color-ink);
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center whitespace-nowrap h-12 rounded-lg px-5 font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand;
+}
+@utility btn-primary { @apply btn bg-amber text-ink font-semibold hover:bg-[#e6a700]; }
+@utility btn-ghost { @apply btn border border-line bg-white text-ink hover:border-ink; }
+/* ghost button on navy surfaces */
+@utility btn-ghost-dark { @apply btn border border-white/30 text-white hover:border-white; }
+/* small yellow rule that leads every section kicker */
+@utility kicker { @apply flex items-center gap-2.5 text-sm font-semibold text-ink before:h-1 before:w-6 before:bg-amber before:content-['']; }
+
+/* Lock page scroll while the mobile menu is open */
+body:has(details[data-menu][open]) { overflow: hidden; }

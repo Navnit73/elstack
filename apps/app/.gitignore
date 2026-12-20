@@ -1,0 +1,14 @@
+# App-only ignores. Shared rules (node_modules, build output, .env*, logs, OS and editor files) live in the root .gitignore.
+
+# ---- Local dev data ----
+# MongoDB data from `pnpm db:dev`
+.mongo-data/
+# emails written instead of sent when RESEND_API_KEY is unset
+.dev-mail/
+# local uploads (logos, line photos) when S3 is not configured
+public/uploads/
+
+# ---- Secrets ----
+# repeated here so the app stays safe even if moved out of this repo
+.env*
+!.env.example
