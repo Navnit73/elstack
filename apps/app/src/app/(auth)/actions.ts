@@ -20,6 +20,7 @@ export async function loginAction(_: AuthState, form: FormData): Promise<AuthSta
   if (!parsed.success) return { error: parsed.error.issues[0].message };
   try {
     await rateLimit(`login:${await clientIp()}:${parsed.data.email}`, 8, 60);
+    await rateLimit(`login-acct:${parsed.data.email.toLowerCase()}`, 20, 900); // caps distributed guessing on one account
     await signIn("credentials", { ...parsed.data, redirectTo: safeNext(form.get("next")) ?? "/dashboard" });
   } catch (e) {
     if (e instanceof RateLimitError) return { error: e.message };
