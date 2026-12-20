@@ -19,4 +19,10 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
       - run: pnpm lint
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/mongodb-binaries
+          key: mongodb-binaries-8.2.6
+      # Download once up front: parallel test files otherwise race on the binary lock.
+      - run: node -e "require('mongodb-memory-server').MongoMemoryServer.create({binary:{version:'8.2.6'}}).then(s=>s.stop())"
       - run: pnpm test
