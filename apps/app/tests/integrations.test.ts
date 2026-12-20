@@ -82,7 +82,7 @@ describe("webhook delivery", () => {
     await Organization.updateOne({ _id: B.orgId }, { $push: { webhooks: { url: "https://93.184.216.35/b", secret: "s", events: ["quote.accepted"] } } });
     const q = await createQuote(A, orgA.toObject());
     const sent: { url: string; body: string; sig: string }[] = [];
-    const send = async (url: string, init: RequestInit) => { sent.push({ url, body: String(init.body), sig: (init.headers as Record<string, string>)["X-QuoteEasily-Signature"] }); return { status: 200 }; };
+    const send = async (url: string, init: RequestInit) => { sent.push({ url, body: String(init.body), sig: (init.headers as Record<string, string>)["X-Elstacks-Signature"] }); return { status: 200 }; };
 
     expect(await emitWebhooks(A.orgId, "quote", q._id, "sent", send)).toBe(0); // not subscribed
     expect(await emitWebhooks(A.orgId, "quote", q._id, "accepted", send)).toBe(1);

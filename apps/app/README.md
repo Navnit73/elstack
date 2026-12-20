@@ -1,4 +1,4 @@
-# QuoteEasily app (app.elstacks.com)
+# Elstacks app (app.elstacks.com)
 
 Phone-first electrical quoting and estimating: count devices, check margin, send a quote on site and get it accepted online. The app is set up for electrical contractors; onboarding loads the electrical price book, takeoff catalog and assemblies.
 
@@ -19,16 +19,16 @@ No external accounts are needed for development: emails land in `.dev-mail/`, up
 
 ## Scripts
 
-| Command | What it does |
-|---|---|
-| `pnpm dev` | Next.js dev server on port 3001 |
-| `pnpm build` / `pnpm start` | Production build and server |
-| `pnpm typecheck` / `pnpm lint` | TypeScript and ESLint |
-| `pnpm test` | Vitest unit + integration tests (spins up an in-memory MongoDB) |
-| `pnpm e2e` | Playwright smoke test against a running app (`E2E_BASE_URL`; use a local DB) |
-| `pnpm db:dev` | Local MongoDB for development |
-| `pnpm seed` | Demo electrical company with customers, quotes in each status and a partly paid invoice |
-| `pnpm db:indexes` | Create/update MongoDB indexes (run after deploys) |
+| Command                        | What it does                                                                            |
+| ------------------------------ | --------------------------------------------------------------------------------------- |
+| `pnpm dev`                     | Next.js dev server on port 3001                                                         |
+| `pnpm build` / `pnpm start`    | Production build and server                                                             |
+| `pnpm typecheck` / `pnpm lint` | TypeScript and ESLint                                                                   |
+| `pnpm test`                    | Vitest unit + integration tests (spins up an in-memory MongoDB)                         |
+| `pnpm e2e`                     | Playwright smoke test against a running app (`E2E_BASE_URL`; use a local DB)            |
+| `pnpm db:dev`                  | Local MongoDB for development                                                           |
+| `pnpm seed`                    | Demo electrical company with customers, quotes in each status and a partly paid invoice |
+| `pnpm db:indexes`              | Create/update MongoDB indexes (run after deploys)                                       |
 
 ## Plans and billing
 
@@ -40,16 +40,17 @@ Subscriptions go through [Dodo Payments](https://docs.dodopayments.com):
 - **Webhook** `POST /api/payments/webhook`: the only code that writes a business's `subscription`. It verifies the Standard Webhooks signature, matches the business by the `orgId` checkout metadata (then by subscription id) and ignores out-of-order events.
 - Dodo's `past_due` grace period keeps access; `on_hold`, `paused`, `cancelled` and `expired` drop to Free limits. Downgrades never remove existing work.
 
-| Variable | Value |
-|---|---|
-| `DODO_PAYMENTS_API_KEY` | API key from the Dodo dashboard |
-| `DODO_PAYMENTS_WEBHOOK_KEY` | Signing secret of the webhook endpoint |
-| `DODO_PAYMENTS_ENVIRONMENT` | `live_mode` in production; anything else means test mode |
-| `DODO_PRODUCT_PRO`, `DODO_PRODUCT_TEAM` | Product ids of the two subscriptions |
+| Variable                                | Value                                                    |
+| --------------------------------------- | -------------------------------------------------------- |
+| `DODO_PAYMENTS_API_KEY`                 | API key from the Dodo dashboard                          |
+| `DODO_PAYMENTS_WEBHOOK_KEY`             | Signing secret of the webhook endpoint                   |
+| `DODO_PAYMENTS_ENVIRONMENT`             | `live_mode` in production; anything else means test mode |
+| `DODO_PRODUCT_PRO`, `DODO_PRODUCT_TEAM` | Product ids of the two subscriptions                     |
 
 Use a `dodo_test_` key locally; a live key charges real cards. In the Dodo dashboard, the webhook endpoint is `https://app.elstacks.com/api/payments/webhook`, subscribed to the `subscription.*` events.
 
 ## Docs
+
 - [docs/FEATURES.md](docs/FEATURES.md): feature specification (what exists, plans, roles, non-goals)
 - [docs/SETUP.md](docs/SETUP.md): detailed local setup, email/uploads/billing, database safety
 - [docs/WORKFLOWS.md](docs/WORKFLOWS.md): end-to-end flows and the manual QA checklist

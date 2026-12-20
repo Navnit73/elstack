@@ -64,7 +64,7 @@ export function IntegrationsPanel({ calendarUrl, events, hooks }: { calendarUrl:
         <h2 className="flex items-center gap-2 font-medium"><Webhook className="size-4 text-muted-foreground" /> Webhooks and Zapier</h2>
         <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
           Send events to another app as they happen. In Zapier, start a Zap with &ldquo;Webhooks by Zapier&rdquo;, choose Catch Hook and paste its URL here.
-          Each request carries an <code className="rounded bg-muted px-1">X-QuoteEasily-Signature</code> header signed with the hook&rsquo;s secret.
+          Each request carries an <code className="rounded bg-muted px-1">X-Elstacks-Signature</code> header signed with the hook&rsquo;s secret.
         </p>
 
         {hooks.length > 0 && (

@@ -5,66 +5,66 @@ bottom. Prices are USD list prices from that date and change often; treat them a
 as a quote to customers.
 
 The goal of this pass was narrow: find the features that are **table stakes for contractor
-quoting**, the workflows contractors expect, and the gaps QuoteEasily can close without turning
+quoting**, the workflows contractors expect, and the gaps Elstacks can close without turning
 into a full field-service suite.
 
 ## The five products
 
-| Product | Best fit | Starting list price (2026-12-14) | Quoting strengths | What reviewers complain about |
-|---|---|---|---|---|
-| **Jobber** | Growing home-service and trade businesses (2–50 people) | Core from **$29/mo** annual, Connect **$139/mo**, Grow **$199/mo** (annual prepaid) | Client Hub quote approval with signature, optional line items, deposits and payment schedules, markups, line-item images, quote templates, automated quote/estimate follow-ups (Connect), advanced quote customization (Grow), quote→job→invoice, progress invoicing, sales pipeline, client hub | Price creep and tier gating; mobile quote creation feels clunky to some reviewers; custom/unknown-scope jobs are harder than cookie-cutter work; quote→job→invoice state can feel rigid |
-| **Housecall Pro** | Home-service pros: plumbing, HVAC, electrical, cleaning, remodeling | Basic **$79/mo** (1 user), Essentials **$229/mo**, MAX **$399/mo** (industry page; promos vary) | Estimates/proposals, good/better/best, price book with flat-rate pricing, job costing, pipeline, online booking, invoicing, payments, consumer financing, review management, AI team | Expensive at the tiers that include sales/proposal tools; support escalation quality; breadth can feel heavy for a small shop |
-| **Joist** | Solo contractors and small crews; phone-first estimating/invoicing | Basics **$7.50/mo** annual ($10 monthly, 5 documents), Pro **$12.75/mo** annual ($17 monthly), Elite **$24/mo** annual ($32 monthly) | Estimates from the jobsite, line items/markups/taxes, estimate→invoice in one tap, saved templates, line-item photos/files, digital signatures, deposits, expiration dates, change orders (Elite), client activity, AI writing, QuickBooks sync | Payment/support issues reported historically; single-user workflows; limited advanced estimating; change orders gated to Elite |
-| **ServiceM8** | Trades and service businesses that want jobs + quoting in one mobile app | Free **$0** (30 jobs, 1 user), Starter **$29/mo** (50 jobs), Growing **$79/mo** (150), Premium **$149/mo** (500), Premium Plus **$349/mo** (1,500+) | Quote options, online acceptance, e-signature, quote follow-ups, proposals, bundles, job costing, markup billing, deposits, partial/progress invoices, recurring jobs, scheduling, checklists, forms, photos, payments, online booking, AI helper | Job-count pricing scales with volume; some features are paid add-ons (Office Agent); older Apple-first history; sophisticated estimating is not the focus |
-| **Contractor Foreman** | Construction/remodeling contractors who want many modules for one flat price | From **$49/mo**, unlimited users and projects (100-day money-back guarantee) | Estimating/proposals from a stored price list, e-signature approval from a phone, change orders, scheduling, project management, daily logs, time cards, expenses, RFIs, submittals, invoicing, QuickBooks, client portal | Breadth over polish; dense setup and UI; less "send a quote in 60 seconds on a phone" than Jobber/Joist |
+| Product                | Best fit                                                                     | Starting list price (2026-12-14)                                                                                                                    | Quoting strengths                                                                                                                                                                                                                                                                                | What reviewers complain about                                                                                                                                                           |
+| ---------------------- | ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Jobber**             | Growing home-service and trade businesses (2–50 people)                      | Core from **$29/mo** annual, Connect **$139/mo**, Grow **$199/mo** (annual prepaid)                                                                 | Client Hub quote approval with signature, optional line items, deposits and payment schedules, markups, line-item images, quote templates, automated quote/estimate follow-ups (Connect), advanced quote customization (Grow), quote→job→invoice, progress invoicing, sales pipeline, client hub | Price creep and tier gating; mobile quote creation feels clunky to some reviewers; custom/unknown-scope jobs are harder than cookie-cutter work; quote→job→invoice state can feel rigid |
+| **Housecall Pro**      | Home-service pros: plumbing, HVAC, electrical, cleaning, remodeling          | Basic **$79/mo** (1 user), Essentials **$229/mo**, MAX **$399/mo** (industry page; promos vary)                                                     | Estimates/proposals, good/better/best, price book with flat-rate pricing, job costing, pipeline, online booking, invoicing, payments, consumer financing, review management, AI team                                                                                                             | Expensive at the tiers that include sales/proposal tools; support escalation quality; breadth can feel heavy for a small shop                                                           |
+| **Joist**              | Solo contractors and small crews; phone-first estimating/invoicing           | Basics **$7.50/mo** annual ($10 monthly, 5 documents), Pro **$12.75/mo** annual ($17 monthly), Elite **$24/mo** annual ($32 monthly)                | Estimates from the jobsite, line items/markups/taxes, estimate→invoice in one tap, saved templates, line-item photos/files, digital signatures, deposits, expiration dates, change orders (Elite), client activity, AI writing, QuickBooks sync                                                  | Payment/support issues reported historically; single-user workflows; limited advanced estimating; change orders gated to Elite                                                          |
+| **ServiceM8**          | Trades and service businesses that want jobs + quoting in one mobile app     | Free **$0** (30 jobs, 1 user), Starter **$29/mo** (50 jobs), Growing **$79/mo** (150), Premium **$149/mo** (500), Premium Plus **$349/mo** (1,500+) | Quote options, online acceptance, e-signature, quote follow-ups, proposals, bundles, job costing, markup billing, deposits, partial/progress invoices, recurring jobs, scheduling, checklists, forms, photos, payments, online booking, AI helper                                                | Job-count pricing scales with volume; some features are paid add-ons (Office Agent); older Apple-first history; sophisticated estimating is not the focus                               |
+| **Contractor Foreman** | Construction/remodeling contractors who want many modules for one flat price | From **$49/mo**, unlimited users and projects (100-day money-back guarantee)                                                                        | Estimating/proposals from a stored price list, e-signature approval from a phone, change orders, scheduling, project management, daily logs, time cards, expenses, RFIs, submittals, invoicing, QuickBooks, client portal                                                                        | Breadth over polish; dense setup and UI; less "send a quote in 60 seconds on a phone" than Jobber/Joist                                                                                 |
 
 ## Feature matrix
 
 Legend: **✓** shipped and prominent, **P** partial or add-on/tier-gated, **—** not a stated feature.
-This is a comparison of *quoting-related* capabilities only; all five also do scheduling, invoicing
-and payments to varying degrees. The QuoteEasily column reflects the end of the 2026-12-14 pass;
+This is a comparison of _quoting-related_ capabilities only; all five also do scheduling, invoicing
+and payments to varying degrees. The Elstacks column reflects the end of the 2026-12-14 pass;
 [FEATURE-AUDIT.md](FEATURE-AUDIT.md) has the pre-pass gap list.
 
-| Capability | Jobber | Housecall Pro | Joist | ServiceM8 | Contractor Foreman | QuoteEasily (after this pass) |
-|---|---|---|---|---|---|---|
-| Mobile-first quote builder | ✓ | ✓ | ✓ | ✓ | P | ✓ |
-| Sections / grouped scope | ✓ | ✓ | P | ✓ | ✓ | ✓ |
-| Line items with qty, unit, price | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Quantity formulas / takeoff math | P | P | — | P | ✓ | ✓ |
-| Price book / flat-rate pricing | ✓ | ✓ | P | ✓ | ✓ | ✓ |
-| Reusable assemblies / bundles / kits | P | ✓ | — | ✓ | ✓ | ✓ |
-| Saved quote templates | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Good/better/best options | ✓ (Grow) | ✓ | — | ✓ | P | ✓ |
-| Optional add-on line items | ✓ (Grow) | ✓ | — | ✓ | P | ✓ |
-| Line-item photos / files | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ (photos) |
-| Quote-level attachments | ✓ | ✓ | ✓ | ✓ | ✓ | — (field only) |
-| Per-line markup / margin | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Tax | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Discounts | ✓ | ✓ | P | ✓ | ✓ | ✓ |
-| Deposit | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ (shown) |
-| Payment schedule / milestones | ✓ | P | P | ✓ | ✓ | — (field only) |
-| Expiration date | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| E-signature / online acceptance | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Acceptance audit record (name/time/IP/device) | ✓ | ✓ | P | ✓ | ✓ | ✓ |
-| Declines with reason | ✓ | P | P | P | P | ✓ |
-| Customer comments on quote | ✓ | ✓ | P | ✓ | P | ✓ |
-| View tracking / notifications | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Automated follow-ups | ✓ (Connect) | ✓ | P | ✓ | P | ✓ |
-| Branded PDF, multiple layouts | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Quote revision history | ✓ | P | P | P | P | ✓ |
-| Change orders | P | P | ✓ (Elite) | P | ✓ | — |
-| Quote→invoice without re-entry | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Partial payments / progress invoicing | ✓ | ✓ | P | ✓ | ✓ | P (payments) |
-| Deposit invoice | ✓ | P | P | ✓ | ✓ | — |
-| Terms / exclusions / warranty | ✓ | ✓ | P | ✓ | ✓ | ✓ |
-| Customer import | ✓ | ✓ | P | ✓ | ✓ | ✓ (CSV) |
-| Customer tags / segmentation | ✓ | ✓ | P | P | P | P (field only) |
-| Team roles / multiple users | ✓ | ✓ | — | ✓ | ✓ | ✓ |
-| Reporting | ✓ | ✓ | ✓ (Elite) | ✓ | ✓ | ✓ |
-| Accounting / calendar / webhook integrations | ✓ | ✓ | ✓ (QuickBooks) | ✓ | ✓ | ✓ (CSV/.ics/webhooks) |
-| AI writing / drafting | ✓ | ✓ | ✓ | ✓ | P | — |
-| Scheduling / dispatch / jobs | ✓ | ✓ | ✓ | ✓ | ✓ | — (out of scope) |
-| Payments / financing | ✓ | ✓ | ✓ | ✓ | P | — (deliberately not collected) |
+| Capability                                    | Jobber      | Housecall Pro | Joist          | ServiceM8 | Contractor Foreman | Elstacks (after this pass)     |
+| --------------------------------------------- | ----------- | ------------- | -------------- | --------- | ------------------ | ------------------------------ |
+| Mobile-first quote builder                    | ✓           | ✓             | ✓              | ✓         | P                  | ✓                              |
+| Sections / grouped scope                      | ✓           | ✓             | P              | ✓         | ✓                  | ✓                              |
+| Line items with qty, unit, price              | ✓           | ✓             | ✓              | ✓         | ✓                  | ✓                              |
+| Quantity formulas / takeoff math              | P           | P             | —              | P         | ✓                  | ✓                              |
+| Price book / flat-rate pricing                | ✓           | ✓             | P              | ✓         | ✓                  | ✓                              |
+| Reusable assemblies / bundles / kits          | P           | ✓             | —              | ✓         | ✓                  | ✓                              |
+| Saved quote templates                         | ✓           | ✓             | ✓              | ✓         | ✓                  | ✓                              |
+| Good/better/best options                      | ✓ (Grow)    | ✓             | —              | ✓         | P                  | ✓                              |
+| Optional add-on line items                    | ✓ (Grow)    | ✓             | —              | ✓         | P                  | ✓                              |
+| Line-item photos / files                      | ✓           | ✓             | ✓              | ✓         | ✓                  | ✓ (photos)                     |
+| Quote-level attachments                       | ✓           | ✓             | ✓              | ✓         | ✓                  | — (field only)                 |
+| Per-line markup / margin                      | ✓           | ✓             | ✓              | ✓         | ✓                  | ✓                              |
+| Tax                                           | ✓           | ✓             | ✓              | ✓         | ✓                  | ✓                              |
+| Discounts                                     | ✓           | ✓             | P              | ✓         | ✓                  | ✓                              |
+| Deposit                                       | ✓           | ✓             | ✓              | ✓         | ✓                  | ✓ (shown)                      |
+| Payment schedule / milestones                 | ✓           | P             | P              | ✓         | ✓                  | — (field only)                 |
+| Expiration date                               | ✓           | ✓             | ✓              | ✓         | ✓                  | ✓                              |
+| E-signature / online acceptance               | ✓           | ✓             | ✓              | ✓         | ✓                  | ✓                              |
+| Acceptance audit record (name/time/IP/device) | ✓           | ✓             | P              | ✓         | ✓                  | ✓                              |
+| Declines with reason                          | ✓           | P             | P              | P         | P                  | ✓                              |
+| Customer comments on quote                    | ✓           | ✓             | P              | ✓         | P                  | ✓                              |
+| View tracking / notifications                 | ✓           | ✓             | ✓              | ✓         | ✓                  | ✓                              |
+| Automated follow-ups                          | ✓ (Connect) | ✓             | P              | ✓         | P                  | ✓                              |
+| Branded PDF, multiple layouts                 | ✓           | ✓             | ✓              | ✓         | ✓                  | ✓                              |
+| Quote revision history                        | ✓           | P             | P              | P         | P                  | ✓                              |
+| Change orders                                 | P           | P             | ✓ (Elite)      | P         | ✓                  | —                              |
+| Quote→invoice without re-entry                | ✓           | ✓             | ✓              | ✓         | ✓                  | ✓                              |
+| Partial payments / progress invoicing         | ✓           | ✓             | P              | ✓         | ✓                  | P (payments)                   |
+| Deposit invoice                               | ✓           | P             | P              | ✓         | ✓                  | —                              |
+| Terms / exclusions / warranty                 | ✓           | ✓             | P              | ✓         | ✓                  | ✓                              |
+| Customer import                               | ✓           | ✓             | P              | ✓         | ✓                  | ✓ (CSV)                        |
+| Customer tags / segmentation                  | ✓           | ✓             | P              | P         | P                  | P (field only)                 |
+| Team roles / multiple users                   | ✓           | ✓             | —              | ✓         | ✓                  | ✓                              |
+| Reporting                                     | ✓           | ✓             | ✓ (Elite)      | ✓         | ✓                  | ✓                              |
+| Accounting / calendar / webhook integrations  | ✓           | ✓             | ✓ (QuickBooks) | ✓         | ✓                  | ✓ (CSV/.ics/webhooks)          |
+| AI writing / drafting                         | ✓           | ✓             | ✓              | ✓         | P                  | —                              |
+| Scheduling / dispatch / jobs                  | ✓           | ✓             | ✓              | ✓         | ✓                  | — (out of scope)               |
+| Payments / financing                          | ✓           | ✓             | ✓              | ✓         | P                  | — (deliberately not collected) |
 
 ## What the market treats as standard
 
@@ -103,22 +103,22 @@ tool, not differentiators:
 
 ## Recurring complaints and their design implications
 
-| Complaint | What it means for our product |
-|---|---|
-| "Too many taps to build a quote on a phone" | Keep the one-screen builder, sticky totals, search-first add item, and autosave. Don't add wizard steps to existing flows. |
-| "Bloat built for big firms" | Add focused quoting features, not dispatch/payroll. Put advanced fields behind expandable details. |
-| "Price creep / features gated to higher tiers" | Keep the quoting core in every paid tier; gate only automation and team-scale features (as today). |
-| "Lost work when a quote is edited after acceptance" | Keep the signature-clearing rule and add visible version history with restore. |
-| "A removed scope item had to be retyped" | Templates, assemblies and version restore must make reuse one tap. |
-| "Markup is all-or-nothing" | Per-line markup is already a strength; keep it visible. |
-| "Forgot disposal/permits on the quote" | Templates/assemblies should carry the boring lines; exclusions should be explicit. |
-| "No revision history" | Show the snapshots already stored on every send. |
-| "Cannot import my customers" | CSV import is the low-friction answer; direct sync is a later integration. |
-| "Support/payments reliability" | Out of scope for this pass; we do not collect customer payments. |
+| Complaint                                           | What it means for our product                                                                                              |
+| --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| "Too many taps to build a quote on a phone"         | Keep the one-screen builder, sticky totals, search-first add item, and autosave. Don't add wizard steps to existing flows. |
+| "Bloat built for big firms"                         | Add focused quoting features, not dispatch/payroll. Put advanced fields behind expandable details.                         |
+| "Price creep / features gated to higher tiers"      | Keep the quoting core in every paid tier; gate only automation and team-scale features (as today).                         |
+| "Lost work when a quote is edited after acceptance" | Keep the signature-clearing rule and add visible version history with restore.                                             |
+| "A removed scope item had to be retyped"            | Templates, assemblies and version restore must make reuse one tap.                                                         |
+| "Markup is all-or-nothing"                          | Per-line markup is already a strength; keep it visible.                                                                    |
+| "Forgot disposal/permits on the quote"              | Templates/assemblies should carry the boring lines; exclusions should be explicit.                                         |
+| "No revision history"                               | Show the snapshots already stored on every send.                                                                           |
+| "Cannot import my customers"                        | CSV import is the low-friction answer; direct sync is a later integration.                                                 |
+| "Support/payments reliability"                      | Out of scope for this pass; we do not collect customer payments.                                                           |
 
-## Where QuoteEasily should compete
+## Where Elstacks should compete
 
-QuoteEasily's existing edge is a **fast, opinionated quoting flow**: one screen, autosave with
+Elstacks's existing edge is a **fast, opinionated quoting flow**: one screen, autosave with
 conflict protection, integer money, shared totals, options, signature, follow-ups, and a clean
 public page. The research says the missing pieces are not new categories; they are the **library and
 history workflows around the quote**:

@@ -141,7 +141,7 @@ export async function deliver(orgId: string, hook: Hook, type: string, data: Rec
   try {
     // shortcut: the host is resolved here and again by fetch (DNS rebinding window); pin the resolved IP if this ever carries sensitive data
     await assertPublicUrl(hook.url);
-    status = (await send(hook.url, { method: "POST", body, headers: { "Content-Type": "application/json", "User-Agent": "QuoteEasily-Webhooks/1", "X-QuoteEasily-Event": type, "X-QuoteEasily-Signature": signWebhook(hook.secret, body) } })).status;
+    status = (await send(hook.url, { method: "POST", body, headers: { "Content-Type": "application/json", "User-Agent": "Elstacks-Webhooks/1", "X-Elstacks-Event": type, "X-Elstacks-Signature": signWebhook(hook.secret, body) } })).status;
     if (status >= 300) error = `HTTP ${status}`;
   } catch (e) {
     error = (e as Error).message.slice(0, 200);

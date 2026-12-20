@@ -1,10 +1,11 @@
-# QuoteEasily app (apps/app → app.elstacks.com)
+# Elstacks app (apps/app → app.elstacks.com)
 
 A phone-first electrical quoting and estimating SaaS: count devices, build the takeoff and quote, send it, the customer accepts online. The onboarding UI loads the electrical trade pack only; server code still carries the other packs for existing businesses and tests. Stack: Next.js 15.5 App Router, React 19, TypeScript strict, MongoDB/Mongoose 9, Auth.js v5 (beta), Zod 4, Tailwind v4, shadcn/ui (Base UI variant), TanStack Query, @react-pdf/renderer, Resend, S3/R2.
 
 Use **pnpm** in this folder (never npm). Run every command from `apps/app/`.
 
 ## Commands
+
 ```bash
 pnpm db:dev       # local MongoDB 8.2 on :27017, data in .mongo-data/ (no Atlas/Docker needed)
 pnpm dev          # http://localhost:3001
@@ -15,10 +16,12 @@ pnpm db:indexes   # sync Mongo indexes; run against production after deploys tha
 pnpm bench:db     # performance: throwaway in-memory MongoDB on :27027 (never .env.local, which is Atlas)
 pnpm bench seed && pnpm bench run   # 32k quotes; prints p50/p95 and each query's plan (index used, docs examined)
 ```
+
 **Never run `pnpm e2e` without `E2E_BASE_URL`, and never run `pnpm seed` as-is:** both fall back to `.env.local`, whose `MONGODB_URI` is the Atlas database.
 `pnpm test` spins up an in-memory MongoDB, using the cached binary pinned by `MONGOMS_VERSION=8.2.6`.
 
 ## Architecture (read docs/PLAN.md for the full map)
+
 - `src/lib/money/`: integer money, the formula parser, and `computeTotals()`
 - `src/lib/validators/`: Zod schemas shared by client forms and server actions
 - `src/lib/constants.ts`: units, trades, roles and statuses. **Must never import mongoose.**
@@ -32,6 +35,7 @@ pnpm bench seed && pnpm bench run   # 32k quotes; prints p50/p95 and each query'
 - `src/app/(app)/`: signed-in pages. `(auth)/`: login and signup. `onboarding/`. `q/[token]/`: the public quote page. `quotes/[id]/versions`: sent-version history and restore.
 
 ## Invariants (do not break)
+
 1. **Money is integer minor units** (cents). Rates are basis points (825 = 8.25%). Never store or add floats. Parse input with `toMinor()` and display it with `formatMoney()`.
 2. **One totals function.** `computeTotals()` in `src/lib/money/totals.ts` (server wrapper `totalsFor()`) is the only place totals are calculated. The builder, the server snapshot on save, the public page and the PDF all use it, and a test asserts they agree. Never re-implement the math.
 3. **Tenancy.**
@@ -52,6 +56,7 @@ pnpm bench seed && pnpm bench run   # 32k quotes; prints p50/p95 and each query'
 7. All money-related logic needs a Vitest test. Keep business logic out of components.
 
 ## Gotchas found the hard way
+
 - **Never match errors by `constructor.name`.** The production build minifies class names. Give every user-facing error class an explicit `name = "…"` and add it to `EXPECTED` in `server/action.ts`; `run()` returns it as `code`.
 - **Mongoose drops `undefined` keys from `$set`**, so a cleared field would silently keep its old value. Build updates with `setUnset()` (repositories/base.ts), which turns undefined into `$unset`.
 - Autosave retries only on network failures. Validation errors show once and wait for the next edit; conflicts stop autosave.
@@ -69,11 +74,12 @@ pnpm bench seed && pnpm bench run   # 32k quotes; prints p50/p95 and each query'
 - `next.config.ts` sets `turbopack.root` to this folder (the repo root has another lockfile) and lists `@react-pdf/renderer` and `mongoose` under `serverExternalPackages`.
 - react-pdf: built-in Helvetica only. Logos must be PNG or JPG; WebP and HEIC are skipped.
 - Mongoose 9: use `returnDocument: "after"`, not `new: true`.
-- **Performance rules (benchmarked 2026-12-11, `scripts/bench.mts`):** every list query needs an index whose fields match its filter then its sort exactly (ActivityLog sorts by `createdAt` *and* `_id`, so both are in its indexes). Check new queries with `pnpm bench run`: the plan must show IXSCAN with no SORT stage, and documents examined close to documents returned. `quotesRepo.get/update` skip the `versions` snapshots; read them directly only when you need them. Aggregate per-period numbers in MongoDB rather than loading documents into JS. Load forms behind a tap (react-hook-form + zod) with `next/dynamic`.
+- **Performance rules (benchmarked 2026-12-11, `scripts/bench.mts`):** every list query needs an index whose fields match its filter then its sort exactly (ActivityLog sorts by `createdAt` _and_ `_id`, so both are in its indexes). Check new queries with `pnpm bench run`: the plan must show IXSCAN with no SORT stage, and documents examined close to documents returned. `quotesRepo.get/update` skip the `versions` snapshots; read them directly only when you need them. Aggregate per-period numbers in MongoDB rather than loading documents into JS. Load forms behind a tap (react-hook-form + zod) with `next/dynamic`.
 - Zod 4: write optional text as `.transform(...).optional()`. The other order makes the key required in the inferred type.
 - Vitest needs `oxc.jsx` automatic (already configured) and aliases `server-only` to `tests/empty.ts`.
 
 ## UI rules (flat design system)
+
 - Tokens in `src/app/globals.css`:
   - brand palette shared with elstacks.com: primary cobalt `#2450f0`, accent / Send safety amber `#ffb224` (always ink text on amber, never white), ink `#0f1729`, paper `#f5f7fb` background
   - the desktop sidebar is ink (`--sidebar*` tokens); the active item gets an amber left marker
@@ -97,7 +103,9 @@ pnpm bench seed && pnpm bench run   # 32k quotes; prints p50/p95 and each query'
 - No emoji in the UI.
 
 ## Environment
+
 See `.env.example`. Locally, `.env.local` is enough with only `MONGODB_URI` and `AUTH_SECRET` set.
+
 - No `RESEND_API_KEY`: emails are written to `.dev-mail/`.
 - No `S3_*`: uploads go to local disk via HMAC-signed URLs (`signUpload` in `lib/storage.ts`). The folder is `UPLOAD_DIR` in production (`/var/www/quoteasily-uploads` on the VPS) or `public/uploads/` in dev.
 - The dev email outbox is active only in dev or when `DEV_FALLBACKS=1` (needed for local `next start`). **Never set `DEV_FALLBACKS` in production.**
@@ -105,6 +113,7 @@ See `.env.example`. Locally, `.env.local` is enough with only `MONGODB_URI` and 
 - Rate limiting uses Upstash when `UPSTASH_*` is set, otherwise memory.
 
 ## Deployment (shared VPS with PM2 + nginx, no Docker; full runbook in docs/DEPLOY.md)
+
 - Runs as PM2 process `quoteasily-app` (`<repo>/ecosystem.config.cjs`) on 127.0.0.1:3021 from `.next/standalone`, behind nginx, on a VPS shared with other sites. Never change anything that could affect them.
 - Release: push to `main`. `.github/workflows/deploy.yml` runs this app's CI, then `scripts/deploy.sh` on the server (build, PM2 reload, `GET /api/health`, automatic rollback). Manual: `bash scripts/deploy.sh [ref]` as `deploy` in `~/apps/quoteasily`.
 - **Build time vs runtime:** `NEXT_PUBLIC_APP_URL` is inlined at build, so the deploy script sources `.env.production` before `pnpm build`. Everything else is read at runtime from the same file through PM2. Never commit an `.env.production`.
@@ -117,6 +126,7 @@ See `.env.example`. Locally, `.env.local` is enough with only `MONGODB_URI` and 
 - CI: `.github/workflows/app-ci.yml` runs typecheck, lint, test and build; `deploy.yml` reuses it before deploying.
 
 ## Roadmap status
+
 - **Phase 1 done:** auth, onboarding with trade packs, dashboard, customers, price book with CSV, quote builder, PDF in 3 layouts, send flows, public page with accept and decline.
 - **Phase 2 done (2026-12-11):** good/better/best options, drawn signature with signed-PDF emails, automatic follow-ups and expiry (hourly in-process job, `server/services/jobs.ts`), invoices with hand-recorded payments, server-side notification read state.
 - **Decided 2026-12-11: no payment collection for contractors.** Their customers pay them directly; payments are only recorded.
