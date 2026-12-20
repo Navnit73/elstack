@@ -12,13 +12,13 @@ export const metadata: Metadata = {
   title: "Contact Us",
   description: page.description,
   alternates: { canonical: "/contact" },
-  openGraph: { title: "Contact Us | Quoteasily", description: page.description, url: "/contact" },
+  openGraph: { title: "Contact Us | ElStacks", description: page.description, url: "/contact" },
 };
 
 export default function Contact() {
   return (
     <>
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "ContactPage", name: "Contact Quoteasily", url: `${SITE.url}/contact` }} />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "ContactPage", name: "Contact ElStacks", url: `${SITE.url}/contact` }} />
       <JsonLd data={breadcrumbSchema([["Contact", "/contact"]])} />
       <PageIntro kicker="Contact" title="Talk to us" wide>
         Questions, a problem with your account, or an idea for the product? Send a message and we&rsquo;ll reply by email.

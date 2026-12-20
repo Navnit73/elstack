@@ -217,7 +217,7 @@ export default async function DocumentsPage({ params, searchParams }: { params: 
           )}
 
           <footer className="mt-8 border-t pt-4 text-xs text-muted-foreground">
-            {org.name} · {q.number} · Prepared with {doc === "bid" || doc === "phases" ? "Quoteasily" : "Quoteasily for electrical contractors"}.
+            {org.name} · {q.number} · Prepared with {doc === "bid" || doc === "phases" ? "ElStacks" : "ElStacks for electrical contractors"}.
           </footer>
         </article>
       </main>

@@ -1,4 +1,4 @@
-# QuoteEasily app (apps/app → app.quoteasily.com)
+# QuoteEasily app (apps/app → app.elstacks.com)
 
 A phone-first electrical quoting and estimating SaaS: count devices, build the takeoff and quote, send it, the customer accepts online. The onboarding UI loads the electrical trade pack only; server code still carries the other packs for existing businesses and tests. Stack: Next.js 15.5 App Router, React 19, TypeScript strict, MongoDB/Mongoose 9, Auth.js v5 (beta), Zod 4, Tailwind v4, shadcn/ui (Base UI variant), TanStack Query, @react-pdf/renderer, Resend, S3/R2.
 
@@ -8,7 +8,7 @@ Use **pnpm** in this folder (never npm). Run every command from `apps/app/`.
 ```bash
 pnpm db:dev       # local MongoDB 8.2 on :27017, data in .mongo-data/ (no Atlas/Docker needed)
 pnpm dev          # http://localhost:3001
-pnpm seed         # demo org: demo@quoteasily.com / demo-password (wipes and recreates that org)
+pnpm seed         # demo org: demo@elstacks.com / demo-password (wipes and recreates that org)
 pnpm typecheck && pnpm lint && pnpm test && pnpm build   # all must pass before you call work done
 pnpm e2e          # Playwright smoke test; needs the app running (E2E_BASE_URL=http://localhost:3001)
 pnpm db:indexes   # sync Mongo indexes; run against production after deploys that change models
@@ -75,7 +75,7 @@ pnpm bench seed && pnpm bench run   # 32k quotes; prints p50/p95 and each query'
 
 ## UI rules (flat design system)
 - Tokens in `src/app/globals.css`:
-  - brand palette shared with quoteasily.com: primary cobalt `#2450f0`, accent / Send safety amber `#ffb224` (always ink text on amber, never white), ink `#0f1729`, paper `#f5f7fb` background
+  - brand palette shared with elstacks.com: primary cobalt `#2450f0`, accent / Send safety amber `#ffb224` (always ink text on amber, never white), ink `#0f1729`, paper `#f5f7fb` background
   - the desktop sidebar is ink (`--sidebar*` tokens); the active item gets an amber left marker
   - fonts: Instrument Sans (UI, weight 500 for headings), JetBrains Mono via `font-mono`
   - light theme by default; `ThemeToggle` in the top bar switches to dark and saves the choice in `localStorage.theme`
@@ -111,7 +111,7 @@ See `.env.example`. Locally, `.env.local` is enough with only `MONGODB_URI` and 
 - **Uploads:** `UPLOAD_DIR=/var/www/quoteasily-uploads`, written through `/api/upload/local` (HMAC-signed, 5-minute URLs) and served by nginx at `/uploads/*`. If `S3_*` is set, presigned bucket uploads are used instead. `lib/env.ts` decides which.
 - **MongoDB:** Atlas (`MONGODB_URI`). The server IP must be on the Atlas network access list. Indexes are created automatically on start (`autoIndex`).
 - One app process only: background jobs run in-process and rate limiting is in-memory. If you ever run more, set `UPSTASH_*` and `JOBS_DISABLED=1` on the extras.
-- **Production environment** (`.env.production` on the server): `AUTH_SECRET`, `AUTH_URL`, `AUTH_COOKIE_DOMAIN=.quoteasily.com`, `NEXT_PUBLIC_APP_URL`, `MONGODB_URI`, `RESEND_API_KEY`, `EMAIL_FROM`, `UPLOAD_DIR`, optional `GOOGLE_*` (redirect URI `https://app.quoteasily.com/api/auth/callback/google`) and `S3_*`. `DEV_FALLBACKS` stays unset (the deploy script refuses it). Billing: the five `DODO_*` variables.
+- **Production environment** (`.env.production` on the server): `AUTH_SECRET`, `AUTH_URL`, `AUTH_COOKIE_DOMAIN=.elstacks.com`, `NEXT_PUBLIC_APP_URL`, `MONGODB_URI`, `RESEND_API_KEY`, `EMAIL_FROM`, `UPLOAD_DIR`, optional `GOOGLE_*` (redirect URI `https://app.elstacks.com/api/auth/callback/google`) and `S3_*`. `DEV_FALLBACKS` stays unset (the deploy script refuses it). Billing: the five `DODO_*` variables.
 - A new runtime variable goes in `.env.production` on the server and in `.env.example` here.
 - The whole subdomain stays noindex (header plus metadata, and nginx adds it to `/uploads`).
 - CI: `.github/workflows/app-ci.yml` runs typecheck, lint, test and build; `deploy.yml` reuses it before deploying.

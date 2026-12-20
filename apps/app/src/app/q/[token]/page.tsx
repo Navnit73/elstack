@@ -91,7 +91,7 @@ export default async function PublicQuotePage({ params }: { params: Promise<{ to
         {q.terms && <section className="mt-4 rounded-xl border bg-card p-5"><h2 className="font-medium">Terms & conditions</h2><p className="mt-2 whitespace-pre-line text-sm text-muted-foreground">{q.terms}</p></section>}
         {q.exclusions && <section className="mt-4 rounded-xl border bg-card p-5"><h2 className="font-medium">Not included</h2><p className="mt-2 whitespace-pre-line text-sm text-muted-foreground">{q.exclusions}</p></section>}
         {q.warranty && <section className="mt-4 rounded-xl border bg-card p-5"><h2 className="font-medium">Warranty</h2><p className="mt-2 whitespace-pre-line text-sm text-muted-foreground">{q.warranty}</p></section>}
-        <p className="mt-8 text-center text-xs text-muted-foreground">Sent with Quoteasily</p>
+        <p className="mt-8 text-center text-xs text-muted-foreground">Sent with ElStacks</p>
       </div>
     </main>
   );

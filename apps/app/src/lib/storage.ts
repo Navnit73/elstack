@@ -9,7 +9,7 @@ export const MAX_UPLOAD_BYTES = 8 * 1024 * 1024;
 
 // Works with Cloudflare R2 (S3-compatible endpoint) or AWS S3.
 const bucket = process.env.S3_BUCKET;
-const publicBase = process.env.S3_PUBLIC_URL; // e.g. https://files.quoteasily.com
+const publicBase = process.env.S3_PUBLIC_URL; // e.g. https://files.elstacks.com
 const client = bucket
   ? new S3Client({
       region: process.env.S3_REGION ?? "auto",

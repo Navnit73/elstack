@@ -6,12 +6,12 @@ import path from "node:path";
 
 export type Email = { to: string; subject: string; html: string; text: string; replyTo?: string; fromName?: string; attachments?: { filename: string; content: Buffer }[] };
 
-const FROM = process.env.EMAIL_FROM ?? "quotes@quoteasily.com";
+const FROM = process.env.EMAIL_FROM ?? "quotes@elstacks.com";
 
 /** Sends through Resend when configured; in dev, writes the email to .dev-mail/ and logs the path. */
 export async function sendEmail(e: Email): Promise<{ id: string; dev?: boolean }> {
   const key = process.env.RESEND_API_KEY;
-  const from = `${(e.fromName ?? "Quoteasily").replace(/["<>]/g, "")} <${FROM}>`;
+  const from = `${(e.fromName ?? "ElStacks").replace(/["<>]/g, "")} <${FROM}>`;
   if (key) {
     const { data, error } = await new Resend(key).emails.send({ from, to: e.to, subject: e.subject, html: e.html, text: e.text, replyTo: e.replyTo, attachments: e.attachments });
     if (error) throw new Error(`Email failed: ${error.message}`);

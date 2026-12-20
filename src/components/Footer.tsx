@@ -32,7 +32,7 @@ export function Footer() {
           ))}
         </ul>
       </nav>
-      <p className="py-6 text-center text-xs text-white/60">© 2026 Quoteasily. All rights reserved.</p>
+      <p className="py-6 text-center text-xs text-white/60">© 2026 ElStacks. All rights reserved.</p>
     </footer>
   );
 }

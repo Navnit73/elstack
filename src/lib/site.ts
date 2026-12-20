@@ -1,9 +1,9 @@
 export const SITE = {
-  name: "Quoteasily",
-  url: "https://quoteasily.com",
-  appUrl: "https://app.quoteasily.com",
-  signupUrl: "https://app.quoteasily.com/signup",
-  loginUrl: "https://app.quoteasily.com/login",
+  name: "ElStacks",
+  url: "https://elstacks.com",
+  appUrl: "https://app.elstacks.com",
+  signupUrl: "https://app.elstacks.com/signup",
+  loginUrl: "https://app.elstacks.com/login",
 };
 
 // Line items shown in the hero mockup, per electrical job: [item, qty, unit, unit price]

@@ -25,7 +25,7 @@ export function AuthForm({ mode, action, googleAction, next, defaultEmail }: Pro
   const signup = mode === "signup";
   return (
     <>
-      <h1 className="text-2xl font-medium">{signup ? "Create your account" : "Log in to Quoteasily"}</h1>
+      <h1 className="text-2xl font-medium">{signup ? "Create your account" : "Log in to ElStacks"}</h1>
       <p className="mt-2 text-sm text-muted-foreground">{signup ? "Free plan, no credit card. Built for electrical quotes, takeoffs and bids." : "Welcome back. Your electrical quotes, customers and price book are where you left them."}</p>
       {googleAction && (
         <form action={googleAction} className="mt-6">
@@ -56,7 +56,7 @@ export function AuthForm({ mode, action, googleAction, next, defaultEmail }: Pro
       </form>
       {signup && (
         <p className="mt-4 text-center text-xs text-muted-foreground">
-          By creating an account you agree to the <a href="https://quoteasily.com/terms" className="underline underline-offset-2" target="_blank" rel="noopener">Terms</a> and <a href="https://quoteasily.com/privacy-policy" className="underline underline-offset-2" target="_blank" rel="noopener">Privacy Policy</a>.
+          By creating an account you agree to the <a href="https://elstacks.com/terms" className="underline underline-offset-2" target="_blank" rel="noopener">Terms</a> and <a href="https://elstacks.com/privacy-policy" className="underline underline-offset-2" target="_blank" rel="noopener">Privacy Policy</a>.
         </p>
       )}
       <p className="mt-6 text-center text-sm text-muted-foreground">

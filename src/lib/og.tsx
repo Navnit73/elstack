@@ -15,7 +15,7 @@ export function ogImage(eyebrow: string, headline: string) {
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={markDataUrl()} width={60} height={60} alt="" />
-          <span style={{ fontSize: 36, fontWeight: 600, color: "#ffffff" }}>Quoteasily</span>
+          <span style={{ fontSize: 36, fontWeight: 600, color: "#ffffff" }}>ElStacks</span>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <span style={{ fontSize: 30, color: "#ffb900" }}>{eyebrow}</span>

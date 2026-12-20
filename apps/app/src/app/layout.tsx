@@ -8,11 +8,11 @@ const sans = Instrument_Sans({ variable: "--font-sans", subsets: ["latin"] });
 const mono = JetBrains_Mono({ variable: "--font-mono-face", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? "https://app.quoteasily.com"),
-  title: { default: "Quoteasily for Electricians", template: "%s · Quoteasily for Electricians" },
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? "https://app.elstacks.com"),
+  title: { default: "ElStacks for Electricians", template: "%s · ElStacks for Electricians" },
   description: "Electrical quoting and estimating software: count devices, add wire and materials, send a quote, get it signed.",
   robots: { index: false, follow: false },
-  applicationName: "Quoteasily",
+  applicationName: "ElStacks",
   openGraph: { images: [{ url: "/assets/og.jpg", width: 1200, height: 675 }] },
   twitter: { card: "summary_large_image", images: ["/assets/og.jpg"] },
 };

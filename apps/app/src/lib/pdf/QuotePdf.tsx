@@ -195,7 +195,7 @@ export function QuotePdf({ d }: { d: PdfData }) {
         )}
 
         <Text style={{ position: "absolute", bottom: 20, left: 40, right: 40, fontSize: 7.5, color: "#94a3b8", textAlign: "center" }} fixed
-          render={({ pageNumber, totalPages }) => `${d.quote.number} · Page ${pageNumber} of ${totalPages}${d.org.showBranding ? " · Made with Quoteasily" : ""}`} />
+          render={({ pageNumber, totalPages }) => `${d.quote.number} · Page ${pageNumber} of ${totalPages}${d.org.showBranding ? " · Made with ElStacks" : ""}`} />
       </Page>
     </Document>
   );

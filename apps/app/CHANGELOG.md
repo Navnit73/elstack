@@ -29,7 +29,7 @@
 - **Marketing site.** Replaced every generic trade page with 30 electrical keyword landing pages (29 supplied keywords plus electrical estimating software). Homepage, pricing, about, FAQ, navigation, sitemap surfaces, manifest, Open Graph text and llms.txt are electrical-only. The 36 retired URLs 301 to the closest electrical page. Root site is now 32 core pages (home, pricing and 30 keyword pages).
 
 ### Changed
-- Quote documents use `Quoteasily` as the visible app brand; internal webhook header identifiers remain `X-QuoteEasily-*` for compatibility.
+- Quote documents use `ElStacks` as the visible app brand; internal webhook header identifiers remain `X-QuoteEasily-*` for compatibility.
 - The app's seed data is one electrical contractor with realistic templates, customers and a partly paid invoice.
 
 ### Verification
@@ -122,7 +122,7 @@ Run `pnpm db:indexes` against production once to drop the indexes these replace 
 2. Settings > Billing > Upgrade to Pro: Dodo checkout opens with your email; pay (use a 100% discount code: the key is live); you return to Billing and, after the webhook, see "You're on Pro. It renews on ...".
 3. Switch to Team: the plan changes in place after the webhook; Reports opens.
 4. Manage billing: the portal opens; cancel; Billing shows "It ends on ... and won't renew".
-5. Dodo dashboard > Webhooks: deliveries to app.quoteasily.com/api/payments/webhook return 200.
+5. Dodo dashboard > Webhooks: deliveries to app.elstacks.com/api/payments/webhook return 200.
 
 
 ## Phase 3: team, reports, integrations (2026-12-11)

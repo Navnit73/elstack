@@ -136,7 +136,7 @@ const HELP: [RegExp, Help][] = [
       "Download the PDF any time, for example to print it.",
     ],
     tips: [
-      "Quoteasily never takes payments. Customers pay you directly.",
+      "ElStacks never takes payments. Customers pay you directly.",
       "Recorded a payment by mistake? Owners and admins can remove it from the list.",
       "Void an invoice that has no payments to cancel it. The quote goes back to accepted so you can invoice it again.",
     ],
@@ -244,7 +244,7 @@ const HELP: [RegExp, Help][] = [
   }],
   [/^\/settings\/team$/, {
     title: "Team",
-    intro: "Who can use Quoteasily for your business, and what each person can do.",
+    intro: "Who can use ElStacks for your business, and what each person can do.",
     steps: [
       "Enter someone's email, pick a role and tap Send invite. They get a link that works for 7 days, for that email only.",
       "Estimators build, send and invoice quotes. Viewers can look but not change anything. Admins can also manage the team and settings.",
@@ -255,7 +255,7 @@ const HELP: [RegExp, Help][] = [
   }],
   [/^\/settings\/integrations$/, {
     title: "Integrations",
-    intro: "Connect Quoteasily to your accounting, calendar and other apps.",
+    intro: "Connect ElStacks to your accounting, calendar and other apps.",
     steps: [
       "QuickBooks Online: download the invoices or customers CSV, then in QuickBooks go to Settings, Import data and upload it.",
       "Calendar: create the calendar link and add it to Google, Apple or Outlook calendar to see quote expiry and invoice due dates.",

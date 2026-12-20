@@ -11,7 +11,7 @@ const mono = JetBrains_Mono({ variable: "--font-mono-face", subsets: ["latin"] }
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: { default: "Electrical Quoting Software for Electricians | Quoteasily", template: "%s | Quoteasily" },
+  title: { default: "Electrical Quoting Software for Electricians | ElStacks", template: "%s | ElStacks" },
   description:
     "Electrical quoting and estimating software. Count devices, add wire and materials, check margin, send a quote and get it signed online.",
   openGraph: { siteName: SITE.name, type: "website", locale: "en_US" },

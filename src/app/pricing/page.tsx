@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "Pricing: Electrical Quoting Software From Free",
   description: "Simple pricing for electrical quoting software. Start free with the electrical takeoff, upgrade for unlimited quotes, invoices and receivables.",
   alternates: { canonical: "/pricing" },
-  openGraph: { url: "/pricing", title: "Pricing: Electrical Quoting Software From Free | Quoteasily" },
+  openGraph: { url: "/pricing", title: "Pricing: Electrical Quoting Software From Free | ElStacks" },
 };
 
 // Must match the Dodo Payments products (Pro pdt_0Ntq2bQ6O2eUXU0Ap3qWe, Team pdt_0Ntq3DCS49ajcLzG9DQTE) and apps/app BillingPanel.

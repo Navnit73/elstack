@@ -7,7 +7,7 @@ function layout(brandColor: string, body: string) {
 <table width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border:1px solid #e2e8f0;border-radius:12px">
 <tr><td style="height:4px;background:${esc(brandColor)};border-radius:12px 12px 0 0"></td></tr>
 <tr><td style="padding:28px">${body}</td></tr></table>
-<p style="font-size:12px;color:#64748b;margin-top:16px">Sent with Quoteasily</p>
+<p style="font-size:12px;color:#64748b;margin-top:16px">Sent with ElStacks</p>
 </td></tr></table></body></html>`;
 }
 
@@ -91,14 +91,14 @@ export function invoiceEmail(p: { businessName: string; brandColor: string; cust
   return { html, text, subject: `Invoice ${p.invoiceNumber} from ${p.businessName}` };
 }
 
-/** Invitation to join a business on Quoteasily. */
+/** Invitation to join a business on ElStacks. */
 export function inviteEmail(p: { businessName: string; inviterName: string; role: string; url: string }) {
   const html = layout(
     "#2450f0",
-    `<p style="margin:0 0 16px;font-size:16px;line-height:24px">${esc(p.inviterName)} invited you to join <strong>${esc(p.businessName)}</strong> on Quoteasily as ${esc(p.role)}.</p>
+    `<p style="margin:0 0 16px;font-size:16px;line-height:24px">${esc(p.inviterName)} invited you to join <strong>${esc(p.businessName)}</strong> on ElStacks as ${esc(p.role)}.</p>
 <a href="${esc(p.url)}" style="display:inline-block;background:#2450f0;color:#ffffff;text-decoration:none;font-weight:600;padding:14px 24px;border-radius:8px">Join ${esc(p.businessName)}</a>
 <p style="margin:24px 0 0;font-size:13px;color:#64748b">The link works for 7 days, for this email address only. If you weren't expecting it, you can ignore this email.</p>`,
   );
-  const text = `${p.inviterName} invited you to join ${p.businessName} on Quoteasily as ${p.role}.\n\nJoin: ${p.url}\n\nThe link works for 7 days, for this email address only.`;
-  return { html, text, subject: `Join ${p.businessName} on Quoteasily` };
+  const text = `${p.inviterName} invited you to join ${p.businessName} on ElStacks as ${p.role}.\n\nJoin: ${p.url}\n\nThe link works for 7 days, for this email address only.`;
+  return { html, text, subject: `Join ${p.businessName} on ElStacks` };
 }

@@ -1,4 +1,4 @@
-# QuoteEasily app (app.quoteasily.com)
+# QuoteEasily app (app.elstacks.com)
 
 Phone-first electrical quoting and estimating: count devices, check margin, send a quote on site and get it accepted online. The app is set up for electrical contractors; onboarding loads the electrical price book, takeoff catalog and assemblies.
 
@@ -47,7 +47,7 @@ Subscriptions go through [Dodo Payments](https://docs.dodopayments.com):
 | `DODO_PAYMENTS_ENVIRONMENT` | `live_mode` in production; anything else means test mode |
 | `DODO_PRODUCT_PRO`, `DODO_PRODUCT_TEAM` | Product ids of the two subscriptions |
 
-Use a `dodo_test_` key locally; a live key charges real cards. In the Dodo dashboard, the webhook endpoint is `https://app.quoteasily.com/api/payments/webhook`, subscribed to the `subscription.*` events.
+Use a `dodo_test_` key locally; a live key charges real cards. In the Dodo dashboard, the webhook endpoint is `https://app.elstacks.com/api/payments/webhook`, subscribed to the `subscription.*` events.
 
 ## Docs
 - [docs/FEATURES.md](docs/FEATURES.md): feature specification (what exists, plans, roles, non-goals)

@@ -5,7 +5,7 @@ import { ESTIMATING } from "./landing/estimating.ts";
 export { GROUPS };
 export type { LandingPage };
 
-// Quoteasily is an electrical-only product, so every landing page is about electrical quoting,
+// ElStacks is an electrical-only product, so every landing page is about electrical quoting,
 // or estimating. Cap: 20 keyword pages, each owning one distinct intent.
 const RAW: Omit<LandingPage, "related">[] = [...QUOTING, ...ESTIMATING];
 
@@ -24,4 +24,4 @@ export const label = (k: string) =>
   k.replace(/^\w/, (c) => c.toUpperCase()).replace(/\b(hvac|ai|cpq|crm|ev)\b/gi, (s) => s.toUpperCase());
 
 // Append the brand only when the full title still fits in ~60 characters
-export const pageTitle = (t: string) => (t.length + 13 <= 60 ? `${t} | Quoteasily` : t);
+export const pageTitle = (t: string) => (t.length + 13 <= 60 ? `${t} | ElStacks` : t);

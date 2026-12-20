@@ -39,9 +39,9 @@ export function Header() {
         </nav>
         <div className="ml-auto hidden items-center gap-3 lg:flex">
           <a href={SITE.loginUrl} className="px-3 py-2 text-[15px] font-medium hover:underline decoration-amber decoration-2 underline-offset-4">Log in</a>
-          <a href={SITE.signupUrl} className="btn-primary h-9 px-4 text-sm">Start free</a>
+          <a href={SITE.signupUrl} className="btn-primary h-9 min-w-36 px-6 text-sm">Get started</a>
         </div>
-        <a href={SITE.signupUrl} className="btn-primary ml-auto h-10 px-3 text-sm sm:px-4 lg:hidden">Start free</a>
+        <a href={SITE.signupUrl} className="btn-primary ml-auto h-10 min-w-32 px-5 text-sm lg:hidden">Get started</a>
         <MobileMenu groups={groups.map((g) => ({ label: g.label, links: g.pages.map((p) => [p.slug, p.nav] as const) }))} />
       </div>
     </header>

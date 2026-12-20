@@ -6,7 +6,7 @@ server enforces, and what is deliberately not included. Pricing and plan limits 
 
 ## Product in one sentence
 
-Quoteasily is a phone-first electrical quoting and estimating tool: an electrician builds a takeoff
+ElStacks is a phone-first electrical quoting and estimating tool: an electrician builds a takeoff
 and quote on site, sends it, the customer accepts it online with a signature, and the accepted scope
 becomes an invoice. The onboarding flow and starter libraries are electrical only.
 

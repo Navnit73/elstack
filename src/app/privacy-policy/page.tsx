@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: "Privacy Policy",
   description: page.description,
   alternates: { canonical: "/privacy-policy" },
-  openGraph: { title: "Privacy Policy | Quoteasily", description: page.description, url: "/privacy-policy" },
+  openGraph: { title: "Privacy Policy | ElStacks", description: page.description, url: "/privacy-policy" },
 };
 
 // Describes what the code does today. When you add a provider, cookie or data field, update this page and LEGAL_UPDATED.
@@ -19,11 +19,11 @@ export default function PrivacyPolicy() {
     <>
       <JsonLd data={breadcrumbSchema([["Privacy Policy", "/privacy-policy"]])} />
       <PageIntro kicker={`Last updated ${LEGAL_UPDATED}`} title="Privacy policy">
-        What Quoteasily collects, why we collect it, who we share it with, and the choices you have.
+        What ElStacks collects, why we collect it, who we share it with, and the choices you have.
       </PageIntro>
       <Prose>
         <h2>Who this covers</h2>
-        <p>This policy applies to the Quoteasily website at quoteasily.com and the Quoteasily app at app.quoteasily.com. It covers three groups of people: visitors to the website, people who have an account (&ldquo;users&rdquo;), and the customers of our users who receive a quote or invoice made with Quoteasily.</p>
+        <p>This policy applies to the ElStacks website at elstacks.com and the ElStacks app at app.elstacks.com. It covers three groups of people: visitors to the website, people who have an account (&ldquo;users&rdquo;), and the customers of our users who receive a quote or invoice made with ElStacks.</p>
         <p>We keep this policy short and specific on purpose. If something here is unclear, <Link href="/contact">ask us</Link>.</p>
 
         <h2>What we collect</h2>
@@ -48,7 +48,7 @@ export default function PrivacyPolicy() {
         </ul>
 
         <h2>Your customers&rsquo; information</h2>
-        <p>When you add your customers to Quoteasily, you decide what is collected and why. We process that information on your behalf, only to provide the service to you. You are responsible for having a lawful reason to hold it and for telling your customers how you use it. Customers who want to see, correct or delete their details should contact the business that sent them the quote. If you reach us instead, we will pass your request on.</p>
+        <p>When you add your customers to ElStacks, you decide what is collected and why. We process that information on your behalf, only to provide the service to you. You are responsible for having a lawful reason to hold it and for telling your customers how you use it. Customers who want to see, correct or delete their details should contact the business that sent them the quote. If you reach us instead, we will pass your request on.</p>
 
         <h2>How we use information</h2>
         <ul>
@@ -62,7 +62,7 @@ export default function PrivacyPolicy() {
         <p>We do not sell personal data, and we do not show advertising.</p>
 
         <h2>Who we share it with</h2>
-        <p>We use a small number of providers to run Quoteasily. They process data only to provide their service to us.</p>
+        <p>We use a small number of providers to run ElStacks. They process data only to provide their service to us.</p>
         <ul>
           <li><strong>MongoDB Atlas:</strong> hosts the database that stores app data.</li>
           <li><strong>Dodo Payments:</strong> sells and bills paid plans as merchant of record. It receives your name, email address, billing address and payment details when you check out, and processes them under its own privacy policy.</li>
@@ -72,7 +72,7 @@ export default function PrivacyPolicy() {
           <li><strong>Microsoft Clarity:</strong> website and app analytics, described below.</li>
           <li><strong>Google:</strong> only if you choose to sign in with Google.</li>
         </ul>
-        <p>We may also disclose information when the law requires it, or to protect the rights and safety of our users and the public. If Quoteasily is ever sold or merged, personal data may transfer to the new owner under the same commitments.</p>
+        <p>We may also disclose information when the law requires it, or to protect the rights and safety of our users and the public. If ElStacks is ever sold or merged, personal data may transfer to the new owner under the same commitments.</p>
         <p>Our providers may process data in the United States and other countries. Where required, transfers are covered by safeguards such as the standard contractual clauses those providers offer.</p>
 
         <h2>Analytics and cookies</h2>
@@ -94,7 +94,7 @@ export default function PrivacyPolicy() {
         <p>You can export your price book and customers as CSV and your quotes as PDF from within the app. Depending on where you live (for example the EU, the UK or California), you may also have the right to access the personal data we hold about you, correct it, delete it, restrict or object to how we use it, and receive a portable copy. To use any of these rights, write to us through the <Link href="/contact">contact form</Link>, choose &ldquo;A privacy or data request&rdquo;, and send it from the email address on your account so we can verify it is you. If you are not happy with our response, you can complain to your local data protection authority.</p>
 
         <h2>Children</h2>
-        <p>Quoteasily is a business tool and is not intended for anyone under 18. We do not knowingly collect personal data from children.</p>
+        <p>ElStacks is a business tool and is not intended for anyone under 18. We do not knowingly collect personal data from children.</p>
 
         <h2>Changes to this policy</h2>
         <p>If we change how we handle personal data, we will update this page and the date at the top. For significant changes affecting account holders, we will also tell you by email or in the app.</p>

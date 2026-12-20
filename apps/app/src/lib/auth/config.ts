@@ -2,7 +2,7 @@
 import type { NextAuthConfig } from "next-auth";
 
 const PUBLIC = [/^\/api\/health$/, /^\/login/, /^\/signup/, /^\/q\//, /^\/i\//, /^\/invite\//, /^\/api\/auth/, /^\/api\/webhooks/, /^\/api\/public/, /^\/api\/payments\/webhook$/];
-const cookieDomain = process.env.AUTH_COOKIE_DOMAIN; // ".quoteasily.com" in production
+const cookieDomain = process.env.AUTH_COOKIE_DOMAIN; // ".elstacks.com" in production
 
 export const authConfig = {
   pages: { signIn: "/login" },

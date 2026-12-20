@@ -1,5 +1,5 @@
 /**
- * PM2 processes for Quoteasily on the shared VPS (/home/deploy/apps/quoteasily).
+ * PM2 processes for ElStacks on the shared VPS (/home/deploy/apps/quoteasily).
  * scripts/deploy.sh runs `pm2 startOrReload` on this file.
  * Ports must match scripts/deploy.sh and deploy/nginx/quoteasily.conf: web 3020, app 3021.
  * App secrets live only in .env.production on the server (never committed).

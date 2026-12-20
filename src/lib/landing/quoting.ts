@@ -27,7 +27,7 @@ export const QUOTING: Omit<LandingPage, "related">[] = [
       body: [
         "It should start with the electrical work, not a blank invoice. Enter the receptacles, switches, lights or dedicated circuits on a takeoff row, and the cable, conduit, boxes, plates, breakers, fittings and labor should follow. That is the difference between quoting software and a form that only adds up the lines you remembered.",
         "It should show the money that matters before you send. Your sell price is only half the story. A bid summary with materials, labor, overhead, lost time and target margin tells you whether the job is worth taking. If margin is thin, change labor or material prices for a phase, or switch the wiring method and see the materials change instantly.",
-        "It should create the customer copy automatically. A quote needs scope, options, exclusions, warranty and terms, and the customer should be able to approve and sign it from a link. Quoteasily builds that page from the same estimate, so what you price is what they read.",
+        "It should create the customer copy automatically. A quote needs scope, options, exclusions, warranty and terms, and the customer should be able to approve and sign it from a link. ElStacks builds that page from the same estimate, so what you price is what they read.",
         "It should finish the job. An accepted quote becomes an invoice, payments are recorded against it, and receivables show who is late. For the estimating side of the same workflow, see [electrical estimating software](/electrical-estimating-software).",
       ],
     },
@@ -100,7 +100,7 @@ export const QUOTING: Omit<LandingPage, "related">[] = [
       body: [
         "Start with the price book. If two estimators use different wire costs, different labor rates and different markups, their quotes cannot be compared. Put the numbers you actually use in one place, then make it the source for every new job.",
         "Save the jobs you repeat. Panel upgrades, service changes, EV chargers, lighting circuits and dedicated appliance circuits are assemblies. Each one carries the materials and hours behind it. An estimator changes the quantities for the site instead of rebuilding the job from memory.",
-        "Decide who can do what. Estimators build and send quotes; admins manage the team, business settings and price book. A viewer can read without changing prices. Quoteasily has roles for owners, admins, estimators and viewers, with up to five people on Team.",
+        "Decide who can do what. Estimators build and send quotes; admins manage the team, business settings and price book. A viewer can read without changing prices. ElStacks has roles for owners, admins, estimators and viewers, with up to five people on Team.",
         "Review the numbers. See open pipeline, accepted value, win rate and results by estimator. Then follow the money: invoices, aging and statements show what has been billed and what is still owed. For pricing methodology, read [electrical estimating software](/electrical-estimating-software).",
       ],
     },

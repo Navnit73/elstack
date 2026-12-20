@@ -52,7 +52,7 @@ const icsDate = (d: Date) => d.toISOString().slice(0, 10).replace(/-/g, "");
 /** All-day events as an iCalendar document (what Google, Apple and Outlook calendars subscribe to). */
 export function buildIcs(name: string, events: { uid: string; date: Date; title: string; url?: string }[], now = new Date()) {
   const stamp = now.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Quoteasily//Calendar//EN", "CALSCALE:GREGORIAN", `X-WR-CALNAME:${icsText(name)}`];
+  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ElStacks//Calendar//EN", "CALSCALE:GREGORIAN", `X-WR-CALNAME:${icsText(name)}`];
   for (const e of events) {
     const next = new Date(e.date.getTime() + 86_400_000);
     lines.push("BEGIN:VEVENT", `UID:${e.uid}@quoteasily`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${icsDate(e.date)}`, `DTEND;VALUE=DATE:${icsDate(next)}`, `SUMMARY:${icsText(e.title)}`);
@@ -73,7 +73,7 @@ export async function calendarFeed(token: string, appUrl: string) {
     Quote.find(scoped(ctx, { status: { $in: ["sent", "viewed"] as QuoteStatus[] }, validUntil: { $ne: null } })).select("number title validUntil").lean(),
     Invoice.find(scoped(ctx, { status: { $in: ["draft", "sent", "partially_paid"] as InvoiceStatus[] }, dueDate: { $ne: null } })).select("number title dueDate").lean(),
   ]);
-  return buildIcs(`${org.name} (Quoteasily)`, [
+  return buildIcs(`${org.name} (ElStacks)`, [
     ...quotes.map((q) => ({ uid: `quote-${q._id}`, date: q.validUntil!, title: `Quote ${q.number} expires: ${q.title}`, url: `${appUrl}/quotes/${q._id}` })),
     ...invoices.map((i) => ({ uid: `invoice-${i._id}`, date: i.dueDate!, title: `Invoice ${i.number} due: ${i.title ?? ""}`, url: `${appUrl}/invoices/${i._id}` })),
   ]);
@@ -183,5 +183,5 @@ export async function testWebhook(ctx: TenantCtx, hookId: string) {
   const org = await Organization.findById(ctx.orgId).select("webhooks").lean();
   const hook = org?.webhooks?.find((h) => String(h._id) === hookId);
   if (!hook) throw new IntegrationError("Webhook not found.");
-  return deliver(ctx.orgId, hook as Hook, "ping", { message: "Test event from Quoteasily" });
+  return deliver(ctx.orgId, hook as Hook, "ping", { message: "Test event from ElStacks" });
 }

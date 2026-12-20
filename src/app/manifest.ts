@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Quoteasily",
-    short_name: "Quoteasily",
+    name: "ElStacks",
+    short_name: "ElStacks",
     description: "Electrical quoting and estimating software for electricians",
     start_url: "/",
     display: "standalone",

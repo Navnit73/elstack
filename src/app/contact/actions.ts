@@ -54,10 +54,10 @@ export async function sendContact(_prev: ContactState, form: FormData): Promise<
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
       body: JSON.stringify({
-        from: `Quoteasily contact form <${process.env.EMAIL_FROM ?? "quotes@quoteasily.com"}>`,
+        from: `ElStacks contact form <${process.env.EMAIL_FROM ?? "quotes@elstacks.com"}>`,
         to: [to],
         reply_to: values.email, // hitting Reply answers the visitor
-        subject: `[Quoteasily] ${topic}: ${oneLine(values.name)}`,
+        subject: `[ElStacks] ${topic}: ${oneLine(values.name)}`,
         text: `Name: ${oneLine(values.name)}\nEmail: ${values.email}\nTopic: ${topic}\nSent: ${new Date().toISOString()}\n\n${values.message}\n`,
       }),
       signal: AbortSignal.timeout(10_000),

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Server-side deploy for Quoteasily. Runs on the VPS as `deploy` (invoked by GitHub Actions over SSH,
+# Server-side deploy for ElStacks. Runs on the VPS as `deploy` (invoked by GitHub Actions over SSH,
 # or manually: bash scripts/deploy.sh [git-ref]). Same pattern as the other sites on this VPS.
 #
 # Two pm2 processes: quoteasily-web (marketing, Next 16 standalone, :3020) and

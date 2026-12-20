@@ -1,5 +1,5 @@
 // Demo data: one electrical contractor with customers, quotes in each status and a partly paid invoice.
-// Usage: pnpm seed   (login: demo@quoteasily.com / demo-password)
+// Usage: pnpm seed   (login: demo@elstacks.com / demo-password)
 import mongoose from "mongoose";
 import bcrypt from "bcryptjs";
 import { User } from "../src/models/User";
@@ -12,7 +12,7 @@ import { createQuote, saveQuote, markSent } from "../src/server/services/quotes"
 import { createInvoiceFromQuote, markInvoiceSent, recordPayment } from "../src/server/services/invoices";
 import { templatesRepo } from "../src/server/repositories/library";
 
-const EMAIL = "demo@quoteasily.com";
+const EMAIL = "demo@elstacks.com";
 await mongoose.connect(process.env.MONGODB_URI!);
 
 const existing = await User.findOne({ email: EMAIL });

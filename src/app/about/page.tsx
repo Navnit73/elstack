@@ -8,23 +8,23 @@ import { PageIntro, Prose } from "@/components/Prose";
 const page = TRUST_PAGES.find((p) => p.slug === "about")!;
 
 export const metadata: Metadata = {
-  title: "About Quoteasily",
+  title: "About ElStacks",
   description: page.description,
   alternates: { canonical: "/about" },
-  openGraph: { title: "About Quoteasily | Quoteasily", description: page.description, url: "/about" },
+  openGraph: { title: "About ElStacks | ElStacks", description: page.description, url: "/about" },
 };
 
 export default function About() {
   return (
     <>
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "AboutPage", name: "About Quoteasily", url: `${SITE.url}/about`, about: { "@type": "Organization", name: SITE.name, url: SITE.url } }} />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "AboutPage", name: "About ElStacks", url: `${SITE.url}/about`, about: { "@type": "Organization", name: SITE.name, url: SITE.url } }} />
       <JsonLd data={breadcrumbSchema([["About", "/about"]])} />
       <PageIntro kicker="About" title="Electrical quoting software built for the job site">
-        Quoteasily helps electrical contractors count the work, price the materials and labor, send a professional quote from the phone and get it signed, without a spreadsheet and a separate proposal document.
+        ElStacks helps electrical contractors count the work, price the materials and labor, send a professional quote from the phone and get it signed, without a spreadsheet and a separate proposal document.
       </PageIntro>
       <Prose>
-        <h2>What Quoteasily does</h2>
-        <p>Quoteasily is a web app at <a href={SITE.appUrl}>app.quoteasily.com</a>. It is set up for electrical work. You build a quote from your own price book or an electrical takeoff, send it, and your customer accepts it online. There is nothing to install: it runs in the browser on a phone, tablet or computer.</p>
+        <h2>What ElStacks does</h2>
+        <p>ElStacks is a web app at <a href={SITE.appUrl}>app.elstacks.com</a>. It is set up for electrical work. You build a quote from your own price book or an electrical takeoff, send it, and your customer accepts it online. There is nothing to install: it runs in the browser on a phone, tablet or computer.</p>
         <ul>
           <li><strong>Electrical takeoff.</strong> Count receptacles, switches, lights or a dedicated circuit. Choose NM, MC, EMT or PVC and the wire size. The takeoff adds cable or conductors, raceway, boxes, plates, fittings, breakers and labor.</li>
           <li><strong>Price book and assemblies.</strong> Save devices, wire, conduit, breakers, labor rates, markups and SKUs. Reuse panel upgrades, receptacle circuits, lighting circuits, dedicated circuits and EV charger circuits with your own quantities and formulas.</li>
@@ -37,11 +37,11 @@ export default function About() {
         <p>The starter price book, takeoff catalog, assemblies and quote template are electrical only. They are starting points: every price, description, formula and term is yours to change.</p>
 
         <h2>Who it is for</h2>
-        <p>Owner-operators, small crews and estimators who quote electrical work themselves, often from a truck or a customer&rsquo;s driveway. If you write quotes in a spreadsheet, a notes app or a word processor today, Quoteasily is meant to replace that with something faster and more consistent.</p>
+        <p>Owner-operators, small crews and estimators who quote electrical work themselves, often from a truck or a customer&rsquo;s driveway. If you write quotes in a spreadsheet, a notes app or a word processor today, ElStacks is meant to replace that with something faster and more consistent.</p>
 
-        <h2>What Quoteasily is not</h2>
+        <h2>What ElStacks is not</h2>
         <ul>
-          <li><strong>It does not take payments.</strong> Your customers pay you directly, by whatever method you already use. Quoteasily lets you record those payments against an invoice. It never holds or moves your money.</li>
+          <li><strong>It does not take payments.</strong> Your customers pay you directly, by whatever method you already use. ElStacks lets you record those payments against an invoice. It never holds or moves your money.</li>
           <li><strong>It is not electrical design software.</strong> It does not perform load calculations, lighting design or code compliance. You remain responsible for the design and the quantities you enter.</li>
           <li><strong>It does not apply finance charges to invoices automatically.</strong> If you turn finance charges on, statements calculate and show a charge for overdue balances. The charge is calculated for the statement; it does not change the invoice balance.</li>
           <li><strong>It is not accounting software.</strong> It exports data you can use in QuickBooks, but it does not replace your books.</li>

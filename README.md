@@ -1,4 +1,4 @@
-# Quoteasily
+# ElStacks
 
 Electrical quoting and estimating software: count devices, add wire and materials, send an electrical quote from the phone and get it signed online.
 
@@ -6,8 +6,8 @@ This repo holds two independent Next.js projects. They share nothing at build ti
 
 | Path | What | Domain | Stack | Package manager | Dev port |
 |---|---|---|---|---|---|
-| `/` | Marketing site (SEO landing pages, pricing, legal pages) | quoteasily.com | Next 16, Tailwind v4 | npm | 3000 |
-| [`apps/app/`](apps/app/README.md) | The SaaS app (quote builder, invoices, team, billing) | app.quoteasily.com | Next 15.5, MongoDB, Auth.js, Dodo Payments | pnpm | 3001 |
+| `/` | Marketing site (SEO landing pages, pricing, legal pages) | elstacks.com | Next 16, Tailwind v4 | npm | 3000 |
+| [`apps/app/`](apps/app/README.md) | The SaaS app (quote builder, invoices, team, billing) | app.elstacks.com | Next 15.5, MongoDB, Auth.js, Dodo Payments | pnpm | 3001 |
 
 ## Marketing site
 

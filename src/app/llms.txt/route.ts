@@ -12,7 +12,7 @@ export function GET() {
         .join("\n"),
   );
   const body = [
-    "# Quoteasily",
+    "# ElStacks",
     "",
     "> Electrical quoting and estimating software. Count devices, let wire and materials follow, send an electrical quote, get it signed online, invoice it and track receivables.",
     "",

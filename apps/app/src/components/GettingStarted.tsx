@@ -18,7 +18,7 @@ export function GettingStarted({ progress, orgId }: { progress: ReturnType<typeo
       <div className="flex items-start gap-3 p-4 pb-3 md:p-5 md:pb-4">
         <div className="min-w-0 flex-1">
           <h2 id="start-title" className="font-medium">Getting started</h2>
-          <p className="mt-1 text-sm text-muted-foreground">How Quoteasily works, from your prices to getting paid. Steps tick off as you do them.</p>
+          <p className="mt-1 text-sm text-muted-foreground">How ElStacks works, from your prices to getting paid. Steps tick off as you do them.</p>
         </div>
         <Button variant="ghost" size="sm" onClick={hide}>Hide</Button>
       </div>

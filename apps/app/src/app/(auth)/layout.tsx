@@ -11,7 +11,7 @@ const STEPS = [
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
     <main className="grid min-h-dvh lg:grid-cols-2">
-      <section className="hidden flex-col justify-between bg-sidebar p-12 text-sidebar-foreground lg:flex xl:p-16" aria-label="About Quoteasily for electricians">
+      <section className="hidden flex-col justify-between bg-sidebar p-12 text-sidebar-foreground lg:flex xl:p-16" aria-label="About ElStacks for electricians">
         <Logo onDark />
         <div className="max-w-md">
           <h2 className="text-3xl leading-tight font-medium text-white">Electrical quotes built from device counts, signed before you leave the driveway.</h2>
